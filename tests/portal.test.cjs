@@ -31,6 +31,17 @@ const clickTab=name=>w.document.querySelector(`[data-tab="${name}"]`).click();
  assert.equal(await vm.runInContext("validPdfBlob(new Blob(['%PDF-1.7'],{type:'application/pdf'}))",ctx),true);
  assert.equal(infoReads,0,'Cached tree must not start legacy info.txt reads before shared content loads');
  await tick();assert.equal(infoReads,0);assert.equal(vm.runInContext('getAcademicEvents().length',ctx),26);assert.equal(w.portalCanEdit(),false);
+
+ const registry=Array.from(vm.runInContext('CURRICULUM_COURSES.map(c=>c.code)',ctx));
+ assert.equal(registry.length,91);assert.equal(new Set(registry).size,91);
+ assert.equal(vm.runInContext("courseMetadata.EEE2007.name",ctx),'Engineering Mathematics (Mühendislik Matematiği)');
+ assert.equal(vm.runInContext("courseMetadata.EEE3009.name",ctx),'Signals and Systems (Sinyaller ve Sistemler)');
+ assert.equal(vm.runInContext("courseMetadata.EEE2010.credits",ctx),'3 Kredi • 5 AKTS');
+ w.selectCourseByCode('EEE2010');
+ assert.match(el('courseListNav').textContent,/Teknik seçmeli seçenekleri\s*·\s*5 AKTS/);
+ assert.match(el('courseListNav').textContent,/Üniversite alan dışı seçmeli:\s*3 AKTS/);
+ assert.match(el('mainContainer').textContent,/Gömülü Sistemler[\s\S]*Teknik seçmeli[\s\S]*5 AKTS/);
+ w.goHome();
  // Restore the saved class, cycle through all classes, and keep dates isolated.
  assert.equal(vm.runInContext('calendarClassYear',ctx),3);
  const originalEvents=w.portalEvents;

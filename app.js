@@ -49,14 +49,14 @@ const CONFIG = {
         shortEn: 'Turkish I'
       },
       'OUL101': {
-        nameTr: 'Üniversite Hayatına Giriş',
-        nameEn: 'Introduction to University Life',
-        shortTr: 'Üniv. Giriş',
-        shortEn: 'Univ. Life'
+        nameTr: 'Üniversite Yaşamına Uyum',
+        nameEn: 'Orientation Programming to University Life',
+        shortTr: 'Üniv. Yaşamına Uyum',
+        shortEn: 'Univ. Orientation'
       },
       'EEE1002': {
-        nameTr: 'Algoritmalar ve Programlama',
-        nameEn: 'Algorithms & Programming for Engineers',
+        nameTr: 'Bilgisayar Programlama',
+        nameEn: 'Computer Programming',
         shortTr: 'Programlama',
         shortEn: 'Programming'
       },
@@ -91,34 +91,34 @@ const CONFIG = {
         shortEn: 'Turkish II'
       },
       'OUL102': {
-        nameTr: 'Mühendisler İçin Kariyer Planlama',
-        nameEn: 'Career Planning for Engineers',
-        shortTr: 'Kariyer Plan.',
-        shortEn: 'Career Plan.'
+        nameTr: 'Üniversite Yaşamına Uyum ve Yaşam Becerileri',
+        nameEn: 'Transition to University Life and Life Skills',
+        shortTr: 'Yaşam Becerileri',
+        shortEn: 'Life Skills'
       },
       'EEE2001': {
-        nameTr: 'Devre Teorisi I',
-        nameEn: 'Circuit Theory I',
-        shortTr: 'Devre Teorisi I',
-        shortEn: 'Circuits I'
+        nameTr: 'Devre Analizi I',
+        nameEn: 'Circuit Analysis I',
+        shortTr: 'Devre Analizi I',
+        shortEn: 'Circuit Analysis I'
       },
       'EEE2003': {
-        nameTr: 'Yarıiletken Aygıtlara Giriş',
-        nameEn: 'Introduction to Semiconductor Devices',
-        shortTr: 'Yarıiletkenler',
-        shortEn: 'Semiconductors'
+        nameTr: 'Mikroişlemciler',
+        nameEn: 'Microprocessors',
+        shortTr: 'Mikroişlemciler',
+        shortEn: 'Microprocessors'
       },
       'EEE2005': {
-        nameTr: 'Elektrik Devreleri ve Yarıiletken Aygıtlar Lab.',
-        nameEn: 'Electrical Circuits & Semiconductor Devices Lab.',
-        shortTr: 'Devre Lab. I',
-        shortEn: 'Circuits Lab. I'
+        nameTr: 'Mikroişlemciler Laboratuvarı',
+        nameEn: 'Microprocessors Laboratory',
+        shortTr: 'Mikroişlemci Lab.',
+        shortEn: 'Microprocessors Lab.'
       },
       'EEE2007': {
-        nameTr: 'Olasılık Teorisi ve Rastgele Süreçler',
-        nameEn: 'Probability Theory & Random Processes',
-        shortTr: 'Olasılık',
-        shortEn: 'Probability'
+        nameTr: 'Mühendislik Matematiği',
+        nameEn: 'Engineering Mathematics',
+        shortTr: 'Mühendislik Mat.',
+        shortEn: 'Engineering Math'
       },
       'MTH201': {
         nameTr: 'Diferansiyel Denklemler',
@@ -133,28 +133,28 @@ const CONFIG = {
         shortEn: 'History I'
       },
       'EEE2002': {
-        nameTr: 'Devre Teorisi II',
-        nameEn: 'Circuit Theory II',
-        shortTr: 'Devre Teorisi II',
-        shortEn: 'Circuits II'
+        nameTr: 'Devre Analizi II',
+        nameEn: 'Circuit Analysis II',
+        shortTr: 'Devre Analizi II',
+        shortEn: 'Circuit Analysis II'
       },
       'EEE2004': {
-        nameTr: 'Elektrik Devreleri Lab.',
-        nameEn: 'Electrical Circuits Lab.',
-        shortTr: 'Devre Lab. II',
-        shortEn: 'Circuits Lab. II'
+        nameTr: 'Devre Analizi Laboratuvarı',
+        nameEn: 'Circuit Analysis Laboratory',
+        shortTr: 'Devre Analizi Lab.',
+        shortEn: 'Circuit Analysis Lab.'
       },
       'EEE2006': {
-        nameTr: 'Elektromanyetik Alanlar ve Dalgalar',
-        nameEn: 'Electromagnetic Fields & Waves',
+        nameTr: 'Elektromanyetik Teori',
+        nameEn: 'Electromagnetic Theory',
         shortTr: 'Elektromanyetik',
-        shortEn: 'Electromagnetics'
+        shortEn: 'EM Theory'
       },
       'EEE2008': {
-        nameTr: 'Sinyaller ve Sistemler',
-        nameEn: 'Signals & Systems',
-        shortTr: 'Sinyaller',
-        shortEn: 'Signals & Sys.'
+        nameTr: 'Olasılık ve Rastgele Değişkenler',
+        nameEn: 'Probability and Random Variables',
+        shortTr: 'Olasılık',
+        shortEn: 'Probability'
       },
       'HIS104': {
         nameTr: 'Atatürk İlkeleri ve İnkılap Tarihi II',
@@ -163,76 +163,76 @@ const CONFIG = {
         shortEn: 'History II'
       },
       'EEE3001': {
-        nameTr: 'Elektronik Devreler I',
-        nameEn: 'Electronic Circuits I',
+        nameTr: 'Elektronik I',
+        nameEn: 'Electronics I',
         shortTr: 'Elektronik I',
         shortEn: 'Electronics I'
       },
       'EEE3003': {
-        nameTr: 'Elektronik Devreler I Lab.',
-        nameEn: 'Electronic Circuits I Lab.',
+        nameTr: 'Elektronik Laboratuvarı I',
+        nameEn: 'Electronics Laboratory I',
         shortTr: 'Elektronik Lab. I',
-        shortEn: 'Electronics Lab I'
+        shortEn: 'Electronics Lab. I'
       },
       'EEE3005': {
-        nameTr: 'Elektromanyetik Dalga Teorisi',
-        nameEn: 'Electromagnetic Wave Theory',
-        shortTr: 'Dalga Teorisi',
-        shortEn: 'EM Wave Theory'
+        nameTr: 'Elektromanyetik Dalgalar',
+        nameEn: 'Electromagnetic Waves',
+        shortTr: 'Elektromanyetik Dalga',
+        shortEn: 'EM Waves'
       },
       'EEE3007': {
-        nameTr: 'Elektromekanik Enerji Dönüşümü',
-        nameEn: 'Electromechanical Energy Conversion',
-        shortTr: 'Enerji Dönüşümü',
-        shortEn: 'Energy Conv.'
+        nameTr: 'Elektromekanik Enerji Dönüşümü I',
+        nameEn: 'Electromechanical Energy Conversion I',
+        shortTr: 'Enerji Dönüşümü I',
+        shortEn: 'Energy Conversion I'
       },
       'EEE3009': {
-        nameTr: 'Sayısal Sinyal İşleme',
-        nameEn: 'Digital Signal Processing',
-        shortTr: 'Sayısal Sinyal',
-        shortEn: 'DSP'
+        nameTr: 'Sinyaller ve Sistemler',
+        nameEn: 'Signals and Systems',
+        shortTr: 'Sinyaller ve Sistemler',
+        shortEn: 'Signals & Systems'
       },
       'SCS301': {
-        nameTr: 'Bilimsel Dürüstlük ve Etik',
-        nameEn: 'Scientific Integrity & Ethics',
-        shortTr: 'Bilimsel Etik',
-        shortEn: 'Sci. Ethics'
+        nameTr: 'Bilimsel, Kültürel ve Sosyal Etkinlikler',
+        nameEn: 'Scientific, Cultural and Social Activities',
+        shortTr: 'Bilimsel ve Sosyal Etk.',
+        shortEn: 'Sci. & Social Activities'
       },
       'EEE3002': {
-        nameTr: 'Elektronik Devreler II',
-        nameEn: 'Electronic Circuits II',
+        nameTr: 'Elektronik II',
+        nameEn: 'Electronics II',
         shortTr: 'Elektronik II',
         shortEn: 'Electronics II'
       },
       'EEE3004': {
-        nameTr: 'Elektronik Devreler II Lab.',
-        nameEn: 'Electronic Circuits II Lab.',
+        nameTr: 'Elektronik Laboratuvarı II',
+        nameEn: 'Electronics Laboratory II',
         shortTr: 'Elektronik Lab. II',
-        shortEn: 'Electronics Lab II'
+        shortEn: 'Electronics Lab. II'
       },
       'EEE3342': {
-        nameTr: 'Haberleşme Sistemleri',
-        nameEn: 'Communication Systems',
-        shortTr: 'Haberleşme',
-        shortEn: 'Comm. Systems'
+        nameTr: 'Haberleşme Teorisi I',
+        nameEn: 'Communication Theory I',
+        shortTr: 'Haberleşme Teorisi I',
+        shortEn: 'Communication Theory I'
       },
       'EEE3344': {
-        nameTr: 'Lineer Kontrol Sistemleri',
-        nameEn: 'Linear Control Systems',
-        shortTr: 'Kontrol Sis.',
-        shortEn: 'Control Systems'
+        nameTr: 'Geri Beslemeli Kontrol Sistemleri',
+        nameEn: 'Feedback Control Systems',
+        shortTr: 'Geri Beslemeli Kontrol',
+        shortEn: 'Feedback Control'
       },
       'PPL302': {
-        nameTr: 'Mesleki Sorumluluk ve Etik',
-        nameEn: 'Professional Responsibility & Ethics',
-        shortTr: 'Mesleki Etik',
-        shortEn: 'Prof. Ethics'
+        nameTr: 'Mesleki Yaşama Geçiş',
+        nameEn: 'Progress to Professional Life',
+        shortTr: 'Mesleki Yaşama Geçiş',
+        shortEn: 'Professional Life'
       },
       'EEE4001': {
-        nameTr: 'Bitirme Tasarım Projesi I',
-        nameEn: 'Capstone Design I',
-        shortTr: 'Bitirme Proj. I',
-        shortEn: 'Capstone I'
+        nameTr: 'Bitirme Projesi I',
+        nameEn: 'Project I',
+        shortTr: 'Bitirme Projesi I',
+        shortEn: 'Project I'
       },
       'EEE4091': {
         nameTr: 'İş Sağlığı ve Güvenliği I',
@@ -241,16 +241,16 @@ const CONFIG = {
         shortEn: 'OHS I'
       },
       'EEE4099': {
-        nameTr: 'Yaz Stajı',
-        nameEn: 'Summer Practice',
-        shortTr: 'Yaz Stajı',
-        shortEn: 'Summer Practice'
+        nameTr: 'Staj',
+        nameEn: 'Internship',
+        shortTr: 'Staj',
+        shortEn: 'Internship'
       },
       'EEE4002': {
-        nameTr: 'Bitirme Tasarım Projesi II',
-        nameEn: 'Capstone Design II',
-        shortTr: 'Bitirme Proj. II',
-        shortEn: 'Capstone II'
+        nameTr: 'Bitirme Projesi II',
+        nameEn: 'Project II',
+        shortTr: 'Bitirme Projesi II',
+        shortEn: 'Project II'
       },
       'EEE4092': {
         nameTr: 'İş Sağlığı ve Güvenliği II',
@@ -278,6 +278,7 @@ const CONFIG = {
     }
 
     function formatCourseShortLabel(code, customShort) {
+      if (CURRICULUM_TECHNICAL_ELECTIVE_CODES.has(code)) return formatCourseDisplayName(code, customShort);
       const entry = COURSE_BILINGUAL_MAP[code];
       if (entry) {
         if (!customShort || customShort === entry.shortTr || customShort === entry.shortEn || customShort.includes('(')) {
@@ -1114,6 +1115,71 @@ const CONFIG = {
     const STAFF_MAP = new Map(STAFF_DATA.map(s => [s.id, s]));
 
     // 4-Year Compulsory Curriculum (2025-2026 Müfredatı - Ana/Zorunlu Dersler)
+    // Ankara University EEE undergraduate curriculum (2025–2026, linked by the department).
+    const OFFICIAL_CURRICULUM_URL = 'https://eee.ankara.edu.tr/wp-content/uploads/sites/223/2025/09/curriculum-2025-2026.pdf';
+    const CURRICULUM_ELECTIVE_REQUIREMENTS = {
+      2: { social: 2 },
+      3: { outside: 3 },
+      4: { technical: 5, outside: 3 },
+      5: { outside: 3 },
+      6: { technical: 8, outside: 3 },
+      7: { technical: 20 },
+      8: { technical: 25 }
+    };
+    const CURRICULUM_TECHNICAL_ELECTIVES = [
+      [4, 'EEE2010', 'Embedded Systems', 'Gömülü Sistemler', 3, 5],
+      [4, 'EEE2012', 'Object Oriented Programming', 'Nesne Yönelimli Programlama', 3, 5],
+      [4, 'EEE2014', 'Engineering Economics', 'Mühendislik Ekonomisi', 2, 5],
+      [4, 'EEE2016', 'Introduction to Data Science', 'Veri Bilimine Giriş', 2, 5],
+      [4, 'EEE2018', 'Technical Drawing', 'Teknik Resim', 2, 5],
+      [4, 'EEE2020', 'Presentation Skills', 'Sunum Becerileri', 2, 5],
+      [4, 'EEE2022', 'Specialty Engineering Applications in System Development', 'Sistem Geliştirmede Uzmanlık Mühendisliği Uygulamaları', 2, 5],
+      [4, 'COM2536', 'Fuzzy Logic', 'Bulanık Mantık', 3, 4],
+      [6, 'EEE3328', 'Digital Signal Processing', 'Sayısal Sinyal İşleme', 3, 5],
+      [6, 'EEE3006', 'Microwaves I', 'Mikrodalgalar I', 3, 5],
+      [6, 'EEE3008', 'Microwave Laboratory I', 'Mikrodalga Laboratuvarı I', 1, 3],
+      [6, 'EEE3010', 'Generation of Electrical Energy', 'Elektrik Enerjisi Üretimi', 3, 5],
+      [6, 'EEE3012', 'Electromechanical Energy Conversion II', 'Elektromekanik Enerji Dönüşümü II', 3, 5],
+      [6, 'EEE3014', 'Control Laboratory', 'Kontrol Laboratuvarı', 1, 3],
+      [6, 'EEE3016', 'Communications Laboratory I', 'Haberleşme Laboratuvarı I', 1, 3],
+      [7, 'EEE4003', 'Optoelectronics I', 'Optoelektronik I', 3, 5],
+      [7, 'EEE4005', 'Optoelectronics Laboratory', 'Optoelektronik Laboratuvarı', 1, 3],
+      [7, 'EEE4007', 'Modeling and Simulation', 'Modelleme ve Simülasyon', 3, 5],
+      [7, 'EEE4009', 'Microwaves II', 'Mikrodalgalar II', 3, 5],
+      [7, 'EEE4011', 'Microwave Laboratory II', 'Mikrodalga Laboratuvarı II', 1, 3],
+      [7, 'EEE4013', 'Introduction to Biomedical Engineering', 'Biyomedikal Mühendisliğine Giriş', 3, 5],
+      [7, 'EEE4015', 'Introduction to Internet of Things', 'Nesnelerin İnternetine Giriş', 3, 5],
+      [7, 'EEE4017', 'Introduction to Estimation', 'Kestirim Teorisine Giriş', 3, 5],
+      [7, 'EEE4409', 'Introduction to Machine Learning', 'Makine Öğrenmesine Giriş', 3, 5],
+      [7, 'EEE4441', 'High Voltage Techniques', 'Yüksek Gerilim Teknikleri', 3, 5],
+      [7, 'EEE4433', 'Computer Controlled Systems', 'Bilgisayar Kontrollü Sistemler', 3, 5],
+      [7, 'EEE4445', 'Power Electronics', 'Güç Elektroniği', 3, 5],
+      [7, 'EEE4447', 'Communication Theory II', 'Haberleşme Teorisi II', 3, 5],
+      [7, 'EEE4019', 'Communications Laboratory II', 'Haberleşme Laboratuvarı II', 1, 3],
+      [7, 'EEE4449', 'Modern Control Theory', 'Modern Kontrol Teorisi', 3, 5],
+      [7, 'COM4513', 'Special Topics I', 'Özel Konular I', 3, 6],
+      [7, 'COM3551', 'Artificial Intelligence', 'Yapay Zekâ', 3, 4],
+      [8, 'EEE4004', 'Biomedical Systems', 'Biyomedikal Sistemler', 3, 5],
+      [8, 'EEE4006', 'Illumination Techniques and Indoor Installation', 'Aydınlatma Teknikleri ve İç Tesisat', 3, 5],
+      [8, 'EEE4008', 'Optoelectronics II', 'Optoelektronik II', 3, 5],
+      [8, 'EEE4010', 'Systems Engineering', 'Sistem Mühendisliği', 3, 5],
+      [8, 'EEE4012', 'Power Transmission Systems', 'Elektrik Enerjisi İletim Sistemleri', 3, 5],
+      [8, 'EEE4014', 'Sensors and Transducers', 'Sensörler ve Dönüştürücüler', 3, 5],
+      [8, 'EEE4016', 'Quality Management', 'Kalite Yönetimi', 3, 5],
+      [8, 'EEE4018', 'Information System Architectures', 'Bilgi Sistemi Mimarileri', 3, 5],
+      [8, 'EEE4020', 'Business Management', 'İşletme Yönetimi', 3, 5],
+      [8, 'EEE4022', 'Numerical Methods', 'Sayısal Yöntemler', 3, 5],
+      [8, 'EEE0418', 'Nonlinear Control', 'Doğrusal Olmayan Kontrol', 3, 5],
+      [8, 'EEE424', 'Introduction to Power System Analysis', 'Güç Sistemleri Analizine Giriş', 3, 5],
+      [8, 'EEE4422', 'Digital Communications', 'Sayısal Haberleşme', 3, 5],
+      [8, 'EEE4444', 'Introduction to Antenna Design', 'Anten Tasarımına Giriş', 3, 5],
+      [8, 'EEE4474', 'Digital Transformation in Industry', 'Endüstride Dijital Dönüşüm', 3, 5],
+      [8, 'COM4510', 'Information Technology and Security Governance', 'Bilgi Teknolojisi ve Güvenlik Yönetişimi', 3, 6],
+      [8, 'COM4514', 'Special Topics II', 'Özel Konular II', 3, 6],
+      [8, 'COM4532', 'Blockchain Technology and Public Ledgers', 'Blok Zinciri Teknolojisi ve Açık Kayıt Defterleri', 3, 5],
+    ];
+    const CURRICULUM_TECHNICAL_ELECTIVE_CODES = new Set(CURRICULUM_TECHNICAL_ELECTIVES.map(([, code]) => code));
+
     const CURRICULUM_COURSES = [
       // ==================== 1. SINIF GÜZ (1. YARIYIL) ====================
       {
@@ -1223,7 +1289,7 @@ const CONFIG = {
         code: 'OUL101',
         year: 1,
         semester: 'guz',
-        name: 'Üniversite Hayatına Giriş',
+        name: 'Orientation Programming to University Life (Üniversite Yaşamına Uyum)',
         credits: '0 Kredi • 0 AKTS',
         icon: 'graduation-cap',
         instructorIds: ['selcuk-tascioglu'],
@@ -1236,7 +1302,7 @@ const CONFIG = {
         code: 'EEE1002',
         year: 1,
         semester: 'bahar',
-        name: 'Algorithms & Programming for Engineers (Algoritmalar ve Programlama)',
+        name: 'Computer Programming (Bilgisayar Programlama)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'code-2',
         instructorIds: ['asim-egemen-yilmaz'],
@@ -1302,7 +1368,7 @@ const CONFIG = {
         code: 'OUL102',
         year: 1,
         semester: 'bahar',
-        name: 'Mühendisler İçin Kariyer Planlama',
+        name: 'Transition to University Life and Life Skills (Üniversite Yaşamına Uyum ve Yaşam Becerileri)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'compass',
         instructorIds: ['selcuk-tascioglu'],
@@ -1315,7 +1381,7 @@ const CONFIG = {
         code: 'EEE2001',
         year: 2,
         semester: 'guz',
-        name: 'Circuit Theory I (Devre Teorisi I)',
+        name: 'Circuit Analysis I (Devre Analizi I)',
         credits: '4 Kredi • 6 AKTS',
         icon: 'circuit-board',
         instructorIds: ['burak-ozbey'],
@@ -1326,7 +1392,7 @@ const CONFIG = {
         code: 'EEE2003',
         year: 2,
         semester: 'guz',
-        name: 'Introduction to Semiconductor Devices (Yarıiletken Aygıtlara Giriş)',
+        name: 'Microprocessors (Mikroişlemciler)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'cpu',
         instructorIds: ['isa-navruz'],
@@ -1337,7 +1403,7 @@ const CONFIG = {
         code: 'EEE2005',
         year: 2,
         semester: 'guz',
-        name: 'Electrical Circuits & Semiconductor Devices Lab. (Elektrik Devreleri ve Yarıiletken Aygıtlar Lab.)',
+        name: 'Microprocessors Laboratory (Mikroişlemciler Laboratuvarı)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'activity',
         instructorIds: ['isa-navruz'],
@@ -1348,7 +1414,7 @@ const CONFIG = {
         code: 'EEE2007',
         year: 2,
         semester: 'guz',
-        name: 'Probability Theory & Random Processes (Olasılık Teorisi ve Rastgele Süreçler)',
+        name: 'Engineering Mathematics (Mühendislik Matematiği)',
         credits: '3 Kredi • 6 AKTS',
         icon: 'bar-chart-3',
         instructorIds: ['ilyas-evrim-colak'],
@@ -1383,7 +1449,7 @@ const CONFIG = {
         code: 'EEE2002',
         year: 2,
         semester: 'bahar',
-        name: 'Circuit Theory II (Devre Teorisi II)',
+        name: 'Circuit Analysis II (Devre Analizi II)',
         credits: '4 Kredi • 6 AKTS',
         icon: 'circuit-board',
         instructorIds: ['hakki-alparslan-ilgin'],
@@ -1394,7 +1460,7 @@ const CONFIG = {
         code: 'EEE2004',
         year: 2,
         semester: 'bahar',
-        name: 'Electrical Circuits Lab. (Elektrik Devreleri Lab.)',
+        name: 'Circuit Analysis Laboratory (Devre Analizi Laboratuvarı)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'gauge',
         instructorIds: ['burak-ozbey'],
@@ -1405,7 +1471,7 @@ const CONFIG = {
         code: 'EEE2006',
         year: 2,
         semester: 'bahar',
-        name: 'Electromagnetic Fields & Waves (Elektromanyetik Alanlar ve Dalgalar)',
+        name: 'Electromagnetic Theory (Elektromanyetik Teori)',
         credits: '4 Kredi • 6 AKTS',
         icon: 'radio-tower',
         instructorIds: ['sultan-can'],
@@ -1416,7 +1482,7 @@ const CONFIG = {
         code: 'EEE2008',
         year: 2,
         semester: 'bahar',
-        name: 'Signals & Systems (Sinyaller ve Sistemler)',
+        name: 'Probability and Random Variables (Olasılık ve Rastgele Değişkenler)',
         credits: '3 Kredi • 6 AKTS',
         icon: 'audio-waveform',
         instructorIds: ['gokhan-soysal', 'selcuk-tascioglu'],
@@ -1440,7 +1506,7 @@ const CONFIG = {
         code: 'EEE3001',
         year: 3,
         semester: 'guz',
-        name: 'Electronic Circuits I (Elektronik Devreler I)',
+        name: 'Electronics I (Elektronik I)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'cpu',
         instructorIds: ['cansel-ficici'],
@@ -1451,7 +1517,7 @@ const CONFIG = {
         code: 'EEE3003',
         year: 3,
         semester: 'guz',
-        name: 'Electronic Circuits I Lab. (Elektronik Devreler I Lab.)',
+        name: 'Electronics Laboratory I (Elektronik Laboratuvarı I)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'activity',
         instructorIds: ['cansel-ficici'],
@@ -1462,7 +1528,7 @@ const CONFIG = {
         code: 'EEE3005',
         year: 3,
         semester: 'guz',
-        name: 'Electromagnetic Wave Theory (Elektromanyetik Dalga Teorisi)',
+        name: 'Electromagnetic Waves (Elektromanyetik Dalgalar)',
         credits: '4 Kredi • 6 AKTS',
         icon: 'waves',
         instructorIds: ['sultan-can'],
@@ -1473,7 +1539,7 @@ const CONFIG = {
         code: 'EEE3007',
         year: 3,
         semester: 'guz',
-        name: 'Electromechanical Energy Conversion (Elektromekanik Enerji Dönüşümü)',
+        name: 'Electromechanical Energy Conversion I (Elektromekanik Enerji Dönüşümü I)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'zap',
         instructorIds: ['okkes-tolga-altinoz', 'omer-aydin'],
@@ -1484,7 +1550,7 @@ const CONFIG = {
         code: 'EEE3009',
         year: 3,
         semester: 'guz',
-        name: 'Digital Signal Processing (Sayısal Sinyal İşleme)',
+        name: 'Signals and Systems (Sinyaller ve Sistemler)',
         credits: '3 Kredi • 6 AKTS',
         icon: 'audio-waveform',
         instructorIds: ['hakki-alparslan-ilgin'],
@@ -1495,7 +1561,7 @@ const CONFIG = {
         code: 'SCS301',
         year: 3,
         semester: 'guz',
-        name: 'Scientific Integrity & Ethics (Bilimsel Dürüstlük ve Etik)',
+        name: 'Scientific, Cultural and Social Activities (Bilimsel, Kültürel ve Sosyal Etkinlikler)',
         credits: '0 Kredi • 3 AKTS',
         icon: 'scale',
         instructorIds: ['ilyas-evrim-colak'],
@@ -1508,7 +1574,7 @@ const CONFIG = {
         code: 'EEE3002',
         year: 3,
         semester: 'bahar',
-        name: 'Electronic Circuits II (Elektronik Devreler II)',
+        name: 'Electronics II (Elektronik II)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'cpu',
         instructorIds: ['cansel-ficici'],
@@ -1519,7 +1585,7 @@ const CONFIG = {
         code: 'EEE3004',
         year: 3,
         semester: 'bahar',
-        name: 'Electronic Circuits II Lab. (Elektronik Devreler II Lab.)',
+        name: 'Electronics Laboratory II (Elektronik Laboratuvarı II)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'activity',
         instructorIds: ['cansel-ficici'],
@@ -1530,7 +1596,7 @@ const CONFIG = {
         code: 'EEE3342',
         year: 3,
         semester: 'bahar',
-        name: 'Communication Systems (Haberleşme Sistemleri)',
+        name: 'Communication Theory I (Haberleşme Teorisi I)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'radio',
         instructorIds: ['murat-husnu-sazli', 'aykut-kalaycioglu'],
@@ -1541,7 +1607,7 @@ const CONFIG = {
         code: 'EEE3344',
         year: 3,
         semester: 'bahar',
-        name: 'Linear Control Systems (Lineer Kontrol Sistemleri)',
+        name: 'Feedback Control Systems (Geri Beslemeli Kontrol Sistemleri)',
         credits: '3 Kredi • 5 AKTS',
         icon: 'sliders-horizontal',
         instructorIds: ['okkes-tolga-altinoz'],
@@ -1552,7 +1618,7 @@ const CONFIG = {
         code: 'PPL302',
         year: 3,
         semester: 'bahar',
-        name: 'Professional Responsibility & Ethics (Mesleki Sorumluluk ve Etik)',
+        name: 'Progress to Professional Life (Mesleki Yaşama Geçiş)',
         credits: '1 Kredi • 2 AKTS',
         icon: 'shield-check',
         instructorIds: ['ilyas-evrim-colak'],
@@ -1565,7 +1631,7 @@ const CONFIG = {
         code: 'EEE4001',
         year: 4,
         semester: 'guz',
-        name: 'Capstone Design I (Bitirme Tasarım Projesi I)',
+        name: 'Project I (Bitirme Projesi I)',
         credits: '3 Kredi • 4 AKTS',
         icon: 'FolderGit2',
         instructorIds: ['murat-efe'],
@@ -1587,7 +1653,7 @@ const CONFIG = {
         code: 'EEE4099',
         year: 4,
         semester: 'guz',
-        name: 'Summer Practice (Yaz Stajı)',
+        name: 'Internship (Staj)',
         credits: '0 Kredi • 5 AKTS',
         icon: 'briefcase',
         instructorIds: ['isa-navruz'],
@@ -1600,7 +1666,7 @@ const CONFIG = {
         code: 'EEE4002',
         year: 4,
         semester: 'bahar',
-        name: 'Capstone Design II (Bitirme Tasarım Projesi II)',
+        name: 'Project II (Bitirme Projesi II)',
         credits: '3 Kredi • 4 AKTS',
         icon: 'rocket',
         instructorIds: ['ahmet-akbulut'],
@@ -1617,7 +1683,18 @@ const CONFIG = {
         instructorIds: ['emine-elmas'],
         assistantIds: [],
         links: []
-      }
+      },
+      ...CURRICULUM_TECHNICAL_ELECTIVES.map(([semesterNumber, code, nameEn, nameTr, credits, ects]) => ({
+        code,
+        year: Math.ceil(semesterNumber / 2),
+        semester: semesterNumber % 2 ? 'guz' : 'bahar',
+        name: `${nameEn} (${nameTr})`,
+        credits: `${credits} Kredi • ${ects} AKTS`,
+        icon: 'book-open',
+        instructorIds: [],
+        assistantIds: [],
+        links: []
+      }))
     ];
 
     const COURSE_PAGE_PALETTE = {
@@ -2288,7 +2365,7 @@ const CONFIG = {
       'MTH103': 'Lineer Cebir',
       'PHY0107': 'Fizik I',
       'TUR171': 'Türk Dili I',
-      'OUL101': 'Üniv. Giriş',
+      'OUL101': 'Üniv. Yaşamına Uyum',
       // 1. Sınıf Bahar
       'EEE1002': 'Programlama',
       'EEE1004': 'Sayısal Mantık',
@@ -2296,39 +2373,39 @@ const CONFIG = {
       'MTH0102': 'Matematik II',
       'PHY0108': 'Fizik II',
       'TUR174': 'Türk Dili II',
-      'OUL102': 'Kariyer Plan.',
+      'OUL102': 'Yaşam Becerileri',
       // 2. Sınıf Güz
-      'EEE2001': 'Devre Teorisi I',
-      'EEE2003': 'Yarıiletkenler',
-      'EEE2005': 'Devre Lab. I',
-      'EEE2007': 'Olasılık',
+      'EEE2001': 'Devre Analizi I',
+      'EEE2003': 'Mikroişlemciler',
+      'EEE2005': 'Mikroişlemci Lab.',
+      'EEE2007': 'Mühendislik Mat.',
       'MTH201': 'Dif. Denklemler',
       'HIS103': 'İnkılap I',
       // 2. Sınıf Bahar
-      'EEE2002': 'Devre Teorisi II',
-      'EEE2004': 'Devre Lab. II',
+      'EEE2002': 'Devre Analizi II',
+      'EEE2004': 'Devre Analizi Lab.',
       'EEE2006': 'Elektromanyetik',
-      'EEE2008': 'Sinyaller',
+      'EEE2008': 'Olasılık',
       'HIS104': 'İnkılap II',
       // 3. Sınıf Güz
       'EEE3001': 'Elektronik I',
       'EEE3003': 'Elektronik Lab. I',
-      'EEE3005': 'Dalga Teorisi',
-      'EEE3007': 'Enerji Dönüşümü',
-      'EEE3009': 'Sayısal Sinyal',
-      'SCS301': 'Bilimsel Etik',
+      'EEE3005': 'Elektromanyetik Dalga',
+      'EEE3007': 'Enerji Dönüşümü I',
+      'EEE3009': 'Sinyaller ve Sistemler',
+      'SCS301': 'Bilimsel ve Sosyal Etk.',
       // 3. Sınıf Bahar
       'EEE3002': 'Elektronik II',
       'EEE3004': 'Elektronik Lab. II',
-      'EEE3342': 'Haberleşme',
-      'EEE3344': 'Kontrol Sis.',
-      'PPL302': 'Mesleki Etik',
+      'EEE3342': 'Haberleşme Teorisi I',
+      'EEE3344': 'Geri Beslemeli Kontrol',
+      'PPL302': 'Mesleki Yaşama Geçiş',
       // 4. Sınıf Güz
-      'EEE4001': 'Bitirme Proj. I',
+      'EEE4001': 'Bitirme Projesi I',
       'EEE4091': 'İSG I',
-      'EEE4099': 'Yaz Stajı',
+      'EEE4099': 'Staj',
       // 4. Sınıf Bahar
-      'EEE4002': 'Bitirme Proj. II',
+      'EEE4002': 'Bitirme Projesi II',
       'EEE4092': 'İSG II'
     };
 
@@ -2380,7 +2457,12 @@ const CONFIG = {
           const semCourses = yearCourses.filter(c => c.semester === sem.key);
           const hasActiveInSem = semCourses.some(c => c.code === activeCode);
 
-          const coursesListHtml = semCourses.map(c => {
+          const isTechnical = c => CURRICULUM_TECHNICAL_ELECTIVE_CODES.has(c.code);
+          const requiredCourses = semCourses.filter(c => !isTechnical(c));
+          const technicalElectives = semCourses.filter(isTechnical);
+          const requirements = CURRICULUM_ELECTIVE_REQUIREMENTS[sem.semNum] || {};
+
+          const renderCourseLinks = courses => courses.map(c => {
             const isSelected = (activeView === 'course' && activeCode === c.code);
             const meta = courseMetadata[c.code] || { name: c.name, icon: c.icon || 'book-open' };
             const iconName = meta.icon || 'book-open';
@@ -2404,6 +2486,11 @@ const CONFIG = {
               </li>
             `;
           }).join('');
+          const creditsUnit = trEn('AKTS', 'ECTS');
+          const otherRequirements = [
+            requirements.social && `${trEn('Genel sosyal seçmeli', 'General social elective')}: ${requirements.social} ${creditsUnit}`,
+            requirements.outside && `${trEn('Üniversite alan dışı seçmeli', 'University out-of-field elective')}: ${requirements.outside} ${creditsUnit}`
+          ].filter(Boolean);
 
           return `
             <li class="space-y-0.5">
@@ -2420,11 +2507,23 @@ const CONFIG = {
                   <i data-lucide="chevron-right" class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 ${isSemExpanded ? 'rotate-90 text-foreground' : ''}"></i>
                   <span class="truncate">${sem.label}</span>
                 </div>
-                <span class="text-[10px] text-muted-foreground font-mono shrink-0">${semCourses.length} ${trEn('ders', 'courses')}</span>
+                <span class="text-[10px] text-muted-foreground font-mono shrink-0">${requiredCourses.length} ${trEn('ders', 'courses')}${technicalElectives.length ? ` + ${technicalElectives.length} ${trEn('seçenek', 'options')}` : ''}</span>
               </button>
               ${isSemExpanded ? `
                 <ul class="ml-2 pl-2 sidebar-tree-line space-y-0.5 py-0.5">
-                  ${coursesListHtml}
+                  ${renderCourseLinks(requiredCourses)}
+                  ${otherRequirements.map(requirement => `<li class="px-1.5 py-0.5 text-[11px] text-muted-foreground">${esc(requirement)}</li>`).join('')}
+                  ${technicalElectives.length ? `
+                    <li class="px-1.5 pt-1.5 text-[11px] font-medium text-muted-foreground">
+                      ${trEn('Teknik seçmeli seçenekleri', 'Technical elective options')}${requirements.technical ? ` · ${requirements.technical} ${creditsUnit}` : ''}
+                      <div class="font-normal">${trEn('Her seçenek her dönem açılmayabilir.', 'Not all options are offered every term.')}</div>
+                    </li>
+                    ${renderCourseLinks(technicalElectives)}
+                  ` : ''}
+                  ${(technicalElectives.length || otherRequirements.length) ? `
+                    <li><a href="${OFFICIAL_CURRICULUM_URL}" target="_blank" rel="noopener noreferrer"
+                      class="block px-1.5 py-0.5 text-[11px] text-muted-foreground underline">${trEn('Resmî müfredat (PDF)', 'Official curriculum (PDF)')}</a></li>
+                  ` : ''}
                 </ul>
               ` : ''}
             </li>
@@ -4346,6 +4445,7 @@ const CONFIG = {
       const courseDetails = [
         curr && formatClassOrdinal(curr.year),
         curr && formatSemesterLabel(curr.semester, true),
+        CURRICULUM_TECHNICAL_ELECTIVE_CODES.has(code) && trEn('Teknik seçmeli', 'Technical elective'),
         ...formatCreditsText(meta.credits).split(/\s+[•·]\s+/),
         `${totalFiles} ${trEn('dosya', 'files')}`
       ].filter(Boolean).map(detail => `<span>${esc(detail)}</span>`).join(' ');
