@@ -1116,7 +1116,6 @@ const CONFIG = {
 
     // 4-Year Compulsory Curriculum (2025-2026 Müfredatı - Ana/Zorunlu Dersler)
     // Ankara University EEE undergraduate curriculum (2025–2026, linked by the department).
-    const OFFICIAL_CURRICULUM_URL = 'https://eee.ankara.edu.tr/wp-content/uploads/sites/223/2025/09/curriculum-2025-2026.pdf';
     const CURRICULUM_ELECTIVE_REQUIREMENTS = {
       2: { social: 2 },
       3: { outside: 3 },
@@ -2460,6 +2459,7 @@ const CONFIG = {
           const isTechnical = c => CURRICULUM_TECHNICAL_ELECTIVE_CODES.has(c.code);
           const requiredCourses = semCourses.filter(c => !isTechnical(c));
           const technicalElectives = semCourses.filter(isTechnical);
+          const hasActiveElective = technicalElectives.some(c => c.code === activeCode);
           const requirements = CURRICULUM_ELECTIVE_REQUIREMENTS[sem.semNum] || {};
 
           const renderCourseLinks = courses => courses.map(c => {
@@ -2507,22 +2507,26 @@ const CONFIG = {
                   <i data-lucide="chevron-right" class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 ${isSemExpanded ? 'rotate-90 text-foreground' : ''}"></i>
                   <span class="truncate">${sem.label}</span>
                 </div>
-                <span class="text-[10px] text-muted-foreground font-mono shrink-0">${requiredCourses.length} ${trEn('ders', 'courses')}${technicalElectives.length ? ` + ${technicalElectives.length} ${trEn('seçenek', 'options')}` : ''}</span>
+                <span class="text-[10px] text-muted-foreground font-mono shrink-0">${requiredCourses.length} ${trEn('ders', 'courses')}</span>
               </button>
               ${isSemExpanded ? `
                 <ul class="ml-2 pl-2 sidebar-tree-line space-y-0.5 py-0.5">
                   ${renderCourseLinks(requiredCourses)}
-                  ${otherRequirements.map(requirement => `<li class="px-1.5 py-0.5 text-[11px] text-muted-foreground">${esc(requirement)}</li>`).join('')}
-                  ${technicalElectives.length ? `
-                    <li class="px-1.5 pt-1.5 text-[11px] font-medium text-muted-foreground">
-                      ${trEn('Teknik seçmeli seçenekleri', 'Technical elective options')}${requirements.technical ? ` · ${requirements.technical} ${creditsUnit}` : ''}
-                      <div class="font-normal">${trEn('Her seçenek her dönem açılmayabilir.', 'Not all options are offered every term.')}</div>
-                    </li>
-                    ${renderCourseLinks(technicalElectives)}
-                  ` : ''}
                   ${(technicalElectives.length || otherRequirements.length) ? `
-                    <li><a href="${OFFICIAL_CURRICULUM_URL}" target="_blank" rel="noopener noreferrer"
-                      class="block px-1.5 py-0.5 text-[11px] text-muted-foreground underline">${trEn('Resmî müfredat (PDF)', 'Official curriculum (PDF)')}</a></li>
+                    <li>
+                      <details class="sidebar-elective-branch"${hasActiveElective ? ' open' : ''}>
+                        <summary class="cursor-pointer rounded-md px-1.5 py-1 text-xs font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+                          ${trEn('Seçmeliler', 'Electives')}
+                        </summary>
+                        <ul class="ml-2 pl-2 sidebar-tree-line space-y-0.5 py-0.5">
+                          ${otherRequirements.map(requirement => `<li class="px-1.5 py-0.5 text-[11px] text-muted-foreground">${esc(requirement)}</li>`).join('')}
+                          ${technicalElectives.length && requirements.technical ? `
+                            <li class="px-1.5 py-0.5 text-[11px] text-muted-foreground">${trEn('Teknik seçmeli', 'Technical elective')}: ${requirements.technical} ${creditsUnit}</li>
+                          ` : ''}
+                          ${renderCourseLinks(technicalElectives)}
+                        </ul>
+                      </details>
+                    </li>
                   ` : ''}
                 </ul>
               ` : ''}
