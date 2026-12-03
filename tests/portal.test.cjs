@@ -57,6 +57,14 @@ const clickTab=name=>w.document.querySelector(`[data-tab="${name}"]`).click();
    assert.equal(notices.includes('notice-2026-12-04-eee-welcome'),year===1);
    assert.equal(notices.includes('notice-2026-12-21-ayetenek3'),year===3);
  }
+ const noticeHtml=vm.runInContext("renderMinimalAgendaList(DEFAULT_ACADEMIC_EVENTS.filter(e=>e.id.startsWith('notice-')))",ctx);
+ const noticeList=w.document.createElement('div');noticeList.innerHTML=noticeHtml;
+ const welcome=noticeList.querySelector('#agenda-item-notice-2026-12-04-eee-welcome');
+ assert.equal(welcome.querySelector('.calendar-event-wrap').textContent.trim(),'Yeni Öğrenciler İçin Bölüm Tanışması');
+ assert.match(welcome.querySelector('.calendar-event-summary').textContent,/tanışma ve uyum/);
+ const makeup=noticeList.querySelector('#agenda-item-notice-2026-12-21-makeup-window');
+ assert.equal(makeup.querySelector('.calendar-event-date').textContent.trim(),'21–25 Ara');
+ assert.match(makeup.querySelector('.calendar-event-summary').textContent,/ders ve saat belirtilmedi/);
  assert.equal(vm.runInContext("['EEE4001','EEE4002'].filter(c=>courseMetadata[c].links.some(l=>l.url.includes('guncellenen-lisansustu-seminer-takvimi'))).length",ctx),2);
  // Restore the saved class, cycle through all classes, and keep dates isolated.
  assert.equal(vm.runInContext('calendarClassYear',ctx),3);

@@ -1231,6 +1231,19 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .calendar-event-copy { min-width: 0; }
+    .calendar-event-wrap { display: block; white-space: normal; overflow-wrap: anywhere; }
+    .calendar-event-dot { margin-top: 0.25rem; }
+    .calendar-event-summary,
+    .calendar-event-detail {
+      color: var(--muted-foreground);
+      font-size: 11px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .calendar-event-summary { margin-top: 0.125rem; }
+    .calendar-event-detail { padding-left: 0.875rem; }
+
     /* KaTeX & Calculus Study Mode polish */
     .math-content .katex {
       font-size: 1.22em;
@@ -1915,7 +1928,7 @@
   <!-- ================= JAVASCRIPT APPLICATION CODE ================= -->
   <script src="practice-questions.js?v=3"></script>
   <script src="practice-panel.js"></script>
-  <script src="app.js?v=20261203-notices"></script>
+  <script src="app.js?v=20261203-notice-clarity"></script>
   <script src="portal-admin.js?v=20261115-calendar-zoom"></script>
 </body>
 </html>

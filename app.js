@@ -3122,16 +3122,16 @@ const CONFIG = {
       // Bölüm duyuruları: tarih aralığı, ders bazlı sınav programı değildir.
       {
         id: 'notice-2026-12-04-eee-welcome',
-        title: 'Bölümünüz Sizi Bekliyor (Yeni Kayıtlı Öğrenciler)',
+        title: 'Yeni Öğrenciler İçin Bölüm Tanışması',
         courseCode: 'GENEL',
         year: 1,
         date: '2026-12-04',
         time: '13:30',
-        location: 'Elektrik-Elektronik Mühendisliği Bölümü, Gölbaşı'
+        location: 'EEE Bölümü, Gölbaşı Yerleşkesi'
       },
       {
         id: 'notice-2026-12-21-makeup-window',
-        title: 'Mazeret Sınavları: 21–25 Aralık (Tarih Aralığı)',
+        title: 'Güz Dönemi Mazeret Sınavları',
         courseCode: 'GENEL',
         year: null,
         date: '2026-12-21',
@@ -3140,7 +3140,7 @@ const CONFIG = {
       },
       {
         id: 'notice-2026-12-21-ayetenek3',
-        title: 'ASELSAN a Yetenek 3: Son Başvuru',
+        title: 'ASELSAN a Yetenek 3 Son Başvuru',
         courseCode: 'GENEL',
         year: 3,
         date: '2026-12-21',
@@ -3149,6 +3149,40 @@ const CONFIG = {
       }
     ];
     window.DEFAULT_ACADEMIC_EVENTS = DEFAULT_ACADEMIC_EVENTS;
+
+    // Display details for verified department notices. The exam window is a
+    // single agenda entry, not a course exam or a daily appointment.
+    const CALENDAR_NOTICE_DETAILS = {
+      'notice-2026-12-04-eee-welcome': {
+        enTitle: 'Department Welcome for New Students',
+        summary: ['Yeni kayıt olan öğrenciler için tanışma ve uyum buluşması.', 'A welcome and orientation meetup for newly enrolled students.'],
+        enLocation: 'EEE Department, Gölbaşı Campus'
+      },
+      'notice-2026-12-21-makeup-window': {
+        enTitle: 'Fall Make-up Exams',
+        summary: ['Bu genel sınav aralığı; ders ve saat belirtilmedi. Başvuru: Bölüm Öğrenci İşleri.', 'This is the overall window; no course times were listed. Apply at the department’s Student Affairs Office.'],
+        endDate: '2026-12-25'
+      },
+      'notice-2026-12-21-ayetenek3': {
+        enTitle: 'ASELSAN a Yetenek 3 Application Deadline',
+        summary: ['Program, lisans 3. sınıf öğrencilerine açık.', 'The program is open to third-year undergraduates.']
+      }
+    };
+
+    function getCalendarNotice(ev) {
+      return Object.hasOwn(CALENDAR_NOTICE_DETAILS, ev.id) ? CALENDAR_NOTICE_DETAILS[ev.id] : null;
+    }
+
+    function getCalendarEventTitle(ev) {
+      return (isEn() && getCalendarNotice(ev)?.enTitle) || ev.title;
+    }
+
+    function getCalendarEventDateLabel(ev, fullMonth = false) {
+      const [, month, day] = ev.date.split('-').map(Number);
+      const endDate = getCalendarNotice(ev)?.endDate;
+      const endDay = endDate?.slice(0, 8) === ev.date.slice(0, 8) ? Number(endDate.slice(-2)) : null;
+      return `${day}${endDay ? '–' + endDay : ''} ${fullMonth ? getMonthName(month - 1) : getMonthShort(month - 1)}`;
+    }
 
     function getCalendarEvents() {
       return getAcademicEvents().filter(event => {
@@ -3388,7 +3422,7 @@ const CONFIG = {
                   data-date="${dateStr}"
                   data-portal-mouseenter="handleCalendarDayHover" data-portal-mouseenter-args="[{&quot;$context&quot;:&quot;element&quot;}, ${jsArg(dateStr)}]"
                   data-portal-mouseleave="handleCalendarDayLeave" data-portal-mouseleave-args="[]"
-                  aria-label="${d} ${getMonthName(month)} (${trEn('Bugün', 'Today')}), ${dayEvs.length} ${trEn('sınav/etkinlik', 'exams/events')}, ${esc(dayEvs.map(e => e.title).join(', '))}"
+                  aria-label="${d} ${getMonthName(month)} (${trEn('Bugün', 'Today')}), ${dayEvs.length} ${trEn('sınav/etkinlik', 'exams/events')}, ${esc(dayEvs.map(getCalendarEventTitle).join(', '))}"
                 >
                   ${d}
                 </button>
@@ -3416,7 +3450,7 @@ const CONFIG = {
                 data-date="${dateStr}"
                 data-portal-mouseenter="handleCalendarDayHover" data-portal-mouseenter-args="[{&quot;$context&quot;:&quot;element&quot;}, ${jsArg(dateStr)}]"
                 data-portal-mouseleave="handleCalendarDayLeave" data-portal-mouseleave-args="[]"
-                aria-label="${d} ${getMonthName(month)}${isPast ? ' (' + trEn('Geçmiş', 'Past') + ')' : ''}, ${dayEvs.length} ${trEn('sınav/etkinlik', 'exams/events')}, ${esc(dayEvs.map(e => e.title).join(', '))}"
+                aria-label="${d} ${getMonthName(month)}${isPast ? ' (' + trEn('Geçmiş', 'Past') + ')' : ''}, ${dayEvs.length} ${trEn('sınav/etkinlik', 'exams/events')}, ${esc(dayEvs.map(getCalendarEventTitle).join(', '))}"
               >
                 ${d}
               </button>
@@ -3470,7 +3504,7 @@ const CONFIG = {
       return `
         <div class="space-y-1.5 flex flex-col justify-start">
           ${visibleEvents.map(ev => {
-            const [, m, d] = ev.date.split('-').map(Number);
+            const notice = getCalendarNotice(ev);
 
             return `
               <div
@@ -3479,19 +3513,22 @@ const CONFIG = {
                 data-event-id="${esc(ev.id)}"
                 data-portal-mouseenter="handleCalendarDayHover" data-portal-mouseenter-args="[{&quot;$context&quot;:&quot;element&quot;}, ${jsArg(ev.date)}]"
                 data-portal-mouseleave="handleCalendarDayLeave" data-portal-mouseleave-args="[]"
-                class="event-agenda-item flex items-center gap-1.5 py-1.5 px-1 rounded-md hover:bg-muted/50 transition cursor-default outline-none select-none"
+                class="event-agenda-item flex ${notice ? 'items-start' : 'items-center'} gap-1.5 py-1.5 px-1 rounded-md hover:bg-muted/50 transition cursor-default outline-none select-none"
               >
                 <!-- Event date -->
                 <span
                   class="pointer-events-none inline-flex items-center justify-center px-1.5 py-0.5 sm:py-1 calendar-event-date text-[11px] shrink-0 leading-snug"
                 >
-                  ${d} ${getMonthShort(m - 1)}
+                  ${esc(getCalendarEventDateLabel(ev))}
                 </span>
 
                 <!-- Event Title -->
-                <span class="pointer-events-none font-medium text-foreground truncate flex-1 text-xs leading-snug">
-                  ${esc(ev.title)}
-                </span>
+                <div class="pointer-events-none flex-1 calendar-event-copy">
+                  <span class="font-medium text-foreground text-xs leading-snug ${notice ? 'calendar-event-wrap' : 'block truncate'}">
+                    ${esc(getCalendarEventTitle(ev))}
+                  </span>
+                  ${notice ? `<p class="calendar-event-summary">${esc(trEn(...notice.summary))}</p>` : ''}
+                </div>
 
                 <!-- Time (if present) -->
                 ${ev.time ? `
@@ -3568,17 +3605,21 @@ const CONFIG = {
           </div>
           <div class="space-y-1.5">
             ${events.map(ev => {
+              const notice = getCalendarNotice(ev);
+              const location = (isEn() && notice?.enLocation) || ev.location;
               const solid = isPast ? { bg: '#71717a' } : { bg: getCourseSolidColor(ev.courseCode, ev) === HOMEWORK_SOLID_COLOR ? HOMEWORK_SOLID_COLOR.bg : 'var(--exam-ring)' };
               return `
                 <div class="space-y-0.5 rounded px-1.5 py-1 transition">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-medium text-foreground truncate flex items-center gap-1.5 text-xs">
-                      <span class="size-2 rounded-full shrink-0" style="background-color: ${solid.bg}"></span>
-                      ${esc(ev.title)}
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="font-medium text-foreground flex items-start gap-1.5 text-xs calendar-event-copy">
+                      <span class="size-2 rounded-full shrink-0 calendar-event-dot" style="background-color: ${solid.bg}"></span>
+                      <span class="calendar-event-wrap">${esc(getCalendarEventTitle(ev))}</span>
                     </span>
                     ${ev.time ? `<span class="text-[11px] text-muted-foreground font-mono shrink-0 font-medium">${esc(ev.time)}</span>` : ''}
                   </div>
-                  ${ev.location ? `<p class="text-[11px] text-muted-foreground/90 pl-3.5 leading-snug">${esc(ev.location)}</p>` : ''}
+                  ${notice?.endDate ? `<p class="calendar-event-detail">${esc(getCalendarEventDateLabel(ev, true))}</p>` : ''}
+                  ${notice ? `<p class="calendar-event-detail">${esc(trEn(...notice.summary))}</p>` : ''}
+                  ${location ? `<p class="calendar-event-detail">${esc(location)}</p>` : ''}
                 </div>
               `;
             }).join('')}
