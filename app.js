@@ -1635,7 +1635,7 @@ const CONFIG = {
         icon: 'FolderGit2',
         instructorIds: ['murat-efe'],
         assistantIds: [],
-        links: []
+        links: [{ title: 'Zorunlu Seminer Katılımı (En Az 2)', url: 'https://eee.ankara.edu.tr/tr/2026/11/27/guncellenen-lisansustu-seminer-takvimi/', icon: 'calendar' }]
       },
       {
         code: 'EEE4091',
@@ -1670,7 +1670,7 @@ const CONFIG = {
         icon: 'rocket',
         instructorIds: ['ahmet-akbulut'],
         assistantIds: [],
-        links: []
+        links: [{ title: 'Zorunlu Seminer Katılımı (En Az 2)', url: 'https://eee.ankara.edu.tr/tr/2026/11/27/guncellenen-lisansustu-seminer-takvimi/', icon: 'calendar' }]
       },
       {
         code: 'EEE4092',
@@ -3118,6 +3118,34 @@ const CONFIG = {
         date: '2026-11-20',
         time: '16:30',
         location: 'D2'
+      },
+      // Bölüm duyuruları: tarih aralığı, ders bazlı sınav programı değildir.
+      {
+        id: 'notice-2026-12-04-eee-welcome',
+        title: 'Bölümünüz Sizi Bekliyor (Yeni Kayıtlı Öğrenciler)',
+        courseCode: 'GENEL',
+        year: 1,
+        date: '2026-12-04',
+        time: '13:30',
+        location: 'Elektrik-Elektronik Mühendisliği Bölümü, Gölbaşı'
+      },
+      {
+        id: 'notice-2026-12-21-makeup-window',
+        title: 'Mazeret Sınavları: 21–25 Aralık (Tarih Aralığı)',
+        courseCode: 'GENEL',
+        year: null,
+        date: '2026-12-21',
+        time: '',
+        location: ''
+      },
+      {
+        id: 'notice-2026-12-21-ayetenek3',
+        title: 'ASELSAN a Yetenek 3: Son Başvuru',
+        courseCode: 'GENEL',
+        year: 3,
+        date: '2026-12-21',
+        time: '',
+        location: ''
       }
     ];
     window.DEFAULT_ACADEMIC_EVENTS = DEFAULT_ACADEMIC_EVENTS;
