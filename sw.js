@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anku-eee-shell-v65';
+const CACHE_NAME = 'anku-eee-shell-v66';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -17,6 +17,9 @@ const PRECACHE_URLS = [
   './practice-questions.js?v=3',
   './practice-panel.js',
   './portal-brand.css?v=3',
+  './portal-noel.js?v=20261203',
+  './portal-noel.css?v=20261203',
+  './assets/portal-noel.svg',
   './portal-favicon.svg',
   './assets/portal-icon-32.png',
   './assets/portal-icon-180.png',

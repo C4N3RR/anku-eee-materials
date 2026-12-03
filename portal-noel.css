@@ -1,0 +1,52 @@
+/* No additional space, motion, or controls; scoped to the 2026 holiday window. */
+:root[data-portal-noel] {
+  --noel-red: #b33b43;
+  --noel-gold: #bd8543;
+  --noel-green: #40715b;
+}
+:root.dark[data-portal-noel] {
+  --noel-red: #df6668;
+  --noel-gold: #d8a86b;
+  --noel-green: #639a7b;
+}
+[data-portal-noel] [data-slot="sidebar-inset"] > header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--noel-red), var(--noel-gold) 55%, var(--noel-green));
+}
+[data-portal-noel] .portal-hero {
+  --banner-bg: #f9f0e1;
+  --banner-fg: #591f30;
+  --banner-accent: #ab3b42;
+  --banner-accent-line: #ad4b50;
+  --banner-bg-image: radial-gradient(ellipse at 84% 100%, #d9e7da, transparent 58%),
+                     linear-gradient(105deg, #f9e8e3, #f9f0e1 60%);
+}
+.dark[data-portal-noel] .portal-hero {
+  --banner-bg: #17241f;
+  --banner-fg: #faedd7;
+  --banner-accent: #ef9d91;
+  --banner-accent-line: #b64b59;
+  --banner-bg-image: radial-gradient(ellipse at 92% 100%, #243d31, transparent 64%),
+                     linear-gradient(105deg, #332024, #17241f 62%);
+}
+[data-portal-noel] .portal-hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 clamp(0.35rem, 2.5vw, 2rem) 0 auto;
+  width: min(23%, 13rem);
+  pointer-events: none;
+  background: url("assets/portal-noel.svg") center right / contain no-repeat;
+  opacity: .28;
+}
+.dark[data-portal-noel] .portal-hero::after { opacity: .40; }
+@container welcome-banner (min-width:31rem) {
+  [data-portal-noel] .portal-hero::after { inset-inline-end: 8.9rem; }
+}
+@media (max-width: 639px) {
+  [data-portal-noel] .portal-hero::after { inset-inline-end: .35rem; width: 17%; }
+}
