@@ -56,9 +56,13 @@ const clickTab=name=>w.document.querySelector(`[data-tab="${name}"]`).click();
    assert(notices.includes('notice-2026-12-21-makeup-window'));
    assert.equal(notices.includes('notice-2026-12-04-eee-welcome'),year===1);
    assert.equal(notices.includes('notice-2026-12-21-ayetenek3'),year===3);
+   assert.equal(notices.filter(id=>id==='notice-2026-12-20-milli-teknoloji-uzmanlik').length,year >= 3 ? 1 : 0);
  }
- const noticeHtml=vm.runInContext("renderMinimalAgendaList(DEFAULT_ACADEMIC_EVENTS.filter(e=>e.id.startsWith('notice-')))",ctx);
+ const noticeHtml=vm.runInContext("renderMinimalAgendaList([...DEFAULT_ACADEMIC_EVENTS.filter(e=>e.id.startsWith('notice-')), ...OFFICIAL_CALENDAR_NOTICES])",ctx);
  const noticeList=w.document.createElement('div');noticeList.innerHTML=noticeHtml;
+ const newNotice=noticeList.querySelector('#agenda-item-notice-2026-12-20-milli-teknoloji-uzmanlik');
+ assert.match(newNotice.textContent,/20 Ara[\s\S]*Lisans 3\. ve 4\. sınıflara/);
+ assert.equal(newNotice.querySelector('a').href,'https://eee.ankara.edu.tr/tr/2026/12/07/milli-teknoloji-uzmanlik-programlari/');
  const welcome=noticeList.querySelector('#agenda-item-notice-2026-12-04-eee-welcome');
  assert.equal(welcome.querySelector('.calendar-event-wrap').textContent.trim(),'Yeni Öğrenciler İçin Bölüm Tanışması');
  assert.match(welcome.querySelector('.calendar-event-summary').textContent,/tanışma ve uyum/);
@@ -74,6 +78,7 @@ const clickTab=name=>w.document.querySelector(`[data-tab="${name}"]`).click();
  w.portalEvents=()=>[
    ...courses.map((courseCode,i)=>({id:`class-${i+1}`,title:`Class ${i+1} exam`,courseCode,date})),
    {id:'shared',title:'Shared date',courseCode:'GENEL',date},
+   {id:'notice-2026-12-20-milli-teknoloji-uzmanlik',title:'Old duplicate',courseCode:'GENEL',date},
    {id:'class-general',title:'Second year meeting',courseCode:'GENEL',year:2,date}
  ];
  vm.runInContext('refreshCalendarWidget()',ctx);
@@ -84,7 +89,7 @@ const clickTab=name=>w.document.querySelector(`[data-tab="${name}"]`).click();
    assert.deepEqual(Array.from(vm.runInContext('expandedSidebarSemesters',ctx)),[expected+'-'+vm.runInContext('getCurrentAcademicSemester()',ctx)]);
    assert.equal(w.document.activeElement.id,'calendarClassButton');
    const ids=Array.from(vm.runInContext('getCalendarEvents().map(e=>e.id)',ctx));
-   assert.deepEqual(ids,[`class-${expected}`,'shared',...(expected===2?['class-general']:[])]);
+   assert.deepEqual(ids,[`class-${expected}`,'shared',...(expected===2?['class-general']:[]),...(expected>=3?['notice-2026-12-20-milli-teknoloji-uzmanlik']:[])]);
    assert.match(el('academicCalendarContainer').textContent,new RegExp(`Class ${expected} exam`));
    assert.doesNotMatch(el('academicCalendarContainer').textContent,new RegExp(`Class ${expected%4+1} exam`));
    vm.runInContext('calendarActiveDateStr = getTodayDateStr()',ctx);

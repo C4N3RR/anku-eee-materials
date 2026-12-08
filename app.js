@@ -3150,9 +3150,23 @@ const CONFIG = {
     ];
     window.DEFAULT_ACADEMIC_EVENTS = DEFAULT_ACADEMIC_EVENTS;
 
+    // Official public notices are independent of the admin-published calendar.
+    const OFFICIAL_CALENDAR_NOTICES = [{
+      id: 'notice-2026-12-20-milli-teknoloji-uzmanlik',
+      title: 'Milli Teknoloji Uzmanlık Programları Son Başvuru',
+      courseCode: 'GENEL',
+      years: [3, 4],
+      date: '2026-12-20'
+    }];
+
     // Display details for verified department notices. The exam window is a
     // single agenda entry, not a course exam or a daily appointment.
     const CALENDAR_NOTICE_DETAILS = {
+      'notice-2026-12-20-milli-teknoloji-uzmanlik': {
+        enTitle: 'National Technology Specialization Programs Application Deadline',
+        summary: ['Lisans 3. ve 4. sınıflara yönelik.', 'For third- and fourth-year undergraduates.'],
+        officialUrl: 'https://eee.ankara.edu.tr/tr/2026/12/07/milli-teknoloji-uzmanlik-programlari/'
+      },
       'notice-2026-12-04-eee-welcome': {
         enTitle: 'Department Welcome for New Students',
         summary: ['Yeni kayıt olan öğrenciler için tanışma ve uyum buluşması.', 'A welcome and orientation meetup for newly enrolled students.'],
@@ -3185,7 +3199,10 @@ const CONFIG = {
     }
 
     function getCalendarEvents() {
-      return getAcademicEvents().filter(event => {
+      const notices = new Map(OFFICIAL_CALENDAR_NOTICES.map(event => [event.id, event]));
+      const events = getAcademicEvents().filter(event => !notices.has(event.id));
+      return [...events, ...notices.values()].filter(event => {
+        if (Array.isArray(event.years)) return event.years.includes(calendarClassYear);
         if (event.year) {
           return Number(event.year) === calendarClassYear;
         }
@@ -3528,6 +3545,7 @@ const CONFIG = {
                     ${esc(getCalendarEventTitle(ev))}
                   </span>
                   ${notice ? `<p class="calendar-event-summary">${esc(trEn(...notice.summary))}</p>` : ''}
+                  ${notice?.officialUrl ? `<a class="pointer-events-auto calendar-event-summary inline-block underline underline-offset-2" href="${esc(notice.officialUrl)}" target="_blank" rel="noopener noreferrer">${trEn('Resmî duyuru', 'Official announcement')}</a>` : ''}
                 </div>
 
                 <!-- Time (if present) -->
