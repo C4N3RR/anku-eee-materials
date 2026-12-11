@@ -3152,6 +3152,13 @@ const CONFIG = {
 
     // Official public notices are independent of the admin-published calendar.
     const OFFICIAL_CALENDAR_NOTICES = [{
+      id: 'notice-2026-mta-ar-ge-kampi',
+      title: 'MTA Ar-Ge Kampı Son Başvuru',
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: '2026-12-14',
+      time: '23:59'
+    }, {
       id: 'notice-2026-12-20-milli-teknoloji-uzmanlik',
       title: 'Milli Teknoloji Uzmanlık Programları Son Başvuru',
       courseCode: 'GENEL',
@@ -3162,6 +3169,11 @@ const CONFIG = {
     // Display details for verified department notices. The exam window is a
     // single agenda entry, not a course exam or a daily appointment.
     const CALENDAR_NOTICE_DETAILS = {
+      'notice-2026-mta-ar-ge-kampi': {
+        enTitle: 'MTA R&D Camp Application Deadline',
+        summary: ['Üç haftalık yüz yüze program; atölyelerin eğitim takvimi ayrıca duyurulacak. Formda CV ve imzalı belge isteniyor.', 'Three-week in-person program; local dates will be announced separately. The application requires a CV and a signed document.'],
+        officialUrl: 'https://milliteknolojiatolyeleri.gov.tr/tr/anket/ar-ge-kampi'
+      },
       'notice-2026-12-20-milli-teknoloji-uzmanlik': {
         enTitle: 'National Technology Specialization Programs Application Deadline',
         summary: ['Lisans 3. ve 4. sınıflara yönelik.', 'For third- and fourth-year undergraduates.'],
