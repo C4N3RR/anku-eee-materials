@@ -3164,11 +3164,99 @@ const CONFIG = {
       courseCode: 'GENEL',
       years: [3, 4],
       date: '2026-12-20'
+    }, {
+      id: "notice-2027-gsf-gss-finals",
+      title: "Güzel Sanatlar GSS Final Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-01-04"
+    }, {
+      id: "notice-2027-gsf-gss-makeups",
+      title: "Güzel Sanatlar GSS Bütünleme Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-01-25"
+    }, {
+      id: "notice-2027-gsf-gss-three-course",
+      title: "Güzel Sanatlar GSS Üç Ders Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-02-08"
+    }, {
+      id: "notice-2026-12-17-eee-seminar",
+      title: "EEE4001 / EEE4002 Seminer Oturumları",
+      courseCode: 'GENEL',
+      years: [4],
+      date: "2026-12-17",
+      time: "13:30",
+      location: "D1"
+    }, {
+      id: "notice-2026-12-18-eee-seminar",
+      title: "EEE4001 / EEE4002 Seminer Oturumları",
+      courseCode: 'GENEL',
+      years: [4],
+      date: "2026-12-18",
+      time: "13:30",
+      location: "D1"
+    }, {
+      id: "notice-2026-12-24-eee-seminar",
+      title: "EEE4001 / EEE4002 Seminer Oturumları",
+      courseCode: 'GENEL',
+      years: [4],
+      date: "2026-12-24",
+      time: "13:30",
+      location: "D1"
+    }, {
+      id: "notice-2026-12-25-eee-seminar",
+      title: "EEE4001 / EEE4002 Seminer Oturumları",
+      courseCode: 'GENEL',
+      years: [4],
+      date: "2026-12-25",
+      time: "13:30",
+      location: "D1"
     }];
 
     // Display details for verified department notices. The exam window is a
     // single agenda entry, not a course exam or a daily appointment.
     const CALENDAR_NOTICE_DETAILS = {
+      "notice-2027-gsf-gss-finals": {
+        enTitle: "Fine Arts GSS Final Exams",
+        summary: ["Sadece ilgili Güzel Sanatlar sosyal seçmeli derslerine kayıtlı öğrenciler için. Ders ve şube saatini duyurudan kontrol et. EEE bölüm finalleri değildir.", "Only for students enrolled in the relevant Fine Arts social electives. Check your course and section in the notice. These are not EEE department finals."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/11/guzel-sanatlar-genel-sosyal-secmeli-gus-art-ve-hyk-kodlu-derslerinin-final-ve-butunleme-sinav-tarihleri/",
+        endDate: "2027-01-08"
+      },
+      "notice-2027-gsf-gss-makeups": {
+        enTitle: "Fine Arts GSS Resit Exams",
+        summary: ["Sadece ilgili Güzel Sanatlar sosyal seçmeli dersleri için. Ders ve şube saatini duyurudan kontrol et.", "Only for the relevant Fine Arts social electives. Check your course and section in the notice."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/11/guzel-sanatlar-genel-sosyal-secmeli-gus-art-ve-hyk-kodlu-derslerinin-final-ve-butunleme-sinav-tarihleri/",
+        endDate: "2027-01-29"
+      },
+      "notice-2027-gsf-gss-three-course": {
+        enTitle: "Fine Arts GSS Three-Course Exams",
+        summary: ["Sadece ilgili Güzel Sanatlar sosyal seçmeli derslerinde üç ders sınavına girecek öğrenciler için. Ders ve şube saatini duyurudan kontrol et.", "Only for eligible students taking the three-course exams in the relevant Fine Arts social electives. Check your course and section in the notice."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/11/guzel-sanatlar-genel-sosyal-secmeli-gus-art-ve-hyk-kodlu-derslerinin-final-ve-butunleme-sinav-tarihleri/",
+        endDate: "2027-02-12"
+      },
+      "notice-2026-12-17-eee-seminar": {
+        enTitle: "EEE4001 / EEE4002 Seminar Sessions",
+        summary: ["Oturumlar 13.30–16.30. EEE4001 ve/veya EEE4002 alanların dönem boyunca en az iki seminere katılımı ve imzası gerekiyor. Oturum saatleri bölüm duyurusunda.", "Sessions run 13:30–16:30. Students enrolled in EEE4001 and/or EEE4002 must attend and sign in for at least two seminars during the term. See the department notice for session times."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
+      },
+      "notice-2026-12-18-eee-seminar": {
+        enTitle: "EEE4001 / EEE4002 Seminar Sessions",
+        summary: ["Oturumlar 13.30–16.30. EEE4001 ve/veya EEE4002 alanların dönem boyunca en az iki seminere katılımı ve imzası gerekiyor. Oturum saatleri bölüm duyurusunda.", "Sessions run 13:30–16:30. Students enrolled in EEE4001 and/or EEE4002 must attend and sign in for at least two seminars during the term. See the department notice for session times."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
+      },
+      "notice-2026-12-24-eee-seminar": {
+        enTitle: "EEE4001 / EEE4002 Seminar Sessions",
+        summary: ["Oturumlar 13.30–16.30. EEE4001 ve/veya EEE4002 alanların dönem boyunca en az iki seminere katılımı ve imzası gerekiyor. Oturum saatleri bölüm duyurusunda.", "Sessions run 13:30–16:30. Students enrolled in EEE4001 and/or EEE4002 must attend and sign in for at least two seminars during the term. See the department notice for session times."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
+      },
+      "notice-2026-12-25-eee-seminar": {
+        enTitle: "EEE4001 / EEE4002 Seminar Sessions",
+        summary: ["Oturumlar 13.30–16.30. EEE4001 ve/veya EEE4002 alanların dönem boyunca en az iki seminere katılımı ve imzası gerekiyor. Oturum saatleri bölüm duyurusunda.", "Sessions run 13:30–16:30. Students enrolled in EEE4001 and/or EEE4002 must attend and sign in for at least two seminars during the term. See the department notice for session times."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
+      },
       'notice-2026-mta-ar-ge-kampi': {
         enTitle: 'MTA R&D Camp Application Deadline',
         summary: ['Üç haftalık yüz yüze program; atölyelerin eğitim takvimi ayrıca duyurulacak. Formda CV ve imzalı belge isteniyor.', 'Three-week in-person program; local dates will be announced separately. The application requires a CV and a signed document.'],
