@@ -3157,7 +3157,7 @@ const CONFIG = {
       courseCode: 'GENEL',
       years: [1, 2, 3, 4],
       date: '2026-12-14',
-      time: '23:59'
+      time: '17:00'
     }, {
       id: 'notice-2026-12-20-milli-teknoloji-uzmanlik',
       title: 'Milli Teknoloji Uzmanlık Programları Son Başvuru',
@@ -3259,8 +3259,8 @@ const CONFIG = {
       },
       'notice-2026-mta-ar-ge-kampi': {
         enTitle: 'MTA R&D Camp Application Deadline',
-        summary: ['Üç haftalık yüz yüze program; atölyelerin eğitim takvimi ayrıca duyurulacak. Formda CV ve imzalı belge isteniyor.', 'Three-week in-person program; local dates will be announced separately. The application requires a CV and a signed document.'],
-        officialUrl: 'https://milliteknolojiatolyeleri.gov.tr/tr/anket/ar-ge-kampi'
+        summary: ['Resmî duyuruda son saat 17.00 (Türkiye saati). Başvuru formunda farklı bir saat görünse de 17.00’den önce gönderin. Formda CV ve imzalı belge isteniyor.', 'The official announcement says 17:00 (Türkiye time). Submit before 17:00 even if the form shows a different time. The application requires a CV and a signed document.'],
+        officialUrl: 'https://milliteknolojiatolyeleri.gov.tr/tr/haberler/mill-teknoloji-atolyelerinde-teknoloji-yarismalari-ar-ge-kampi-basliyor'
       },
       'notice-2026-12-20-milli-teknoloji-uzmanlik': {
         enTitle: 'National Technology Specialization Programs Application Deadline',
