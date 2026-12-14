@@ -3152,6 +3152,13 @@ const CONFIG = {
 
     // Official public notices are independent of the admin-published calendar.
     const OFFICIAL_CALENDAR_NOTICES = [{
+      id: 'notice-2026-12-24-bioelectronics-orientation',
+      title: 'Uyum Semineri: Biyoelektronik Arayüzler',
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: '2026-12-24',
+      time: '13:30'
+    }, {
       id: 'notice-2026-mta-ar-ge-kampi',
       title: 'MTA Ar-Ge Kampı Son Başvuru',
       courseCode: 'GENEL',
@@ -3256,6 +3263,11 @@ const CONFIG = {
         enTitle: "EEE4001 / EEE4002 Seminar Sessions",
         summary: ["Oturumlar 13.30–16.30. EEE4001 ve/veya EEE4002 alanların dönem boyunca en az iki seminere katılımı ve imzası gerekiyor. Oturum saatleri bölüm duyurusunda.", "Sessions run 13:30–16:30. Students enrolled in EEE4001 and/or EEE4002 must attend and sign in for at least two seminars during the term. See the department notice for session times."],
         officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
+      },
+      'notice-2026-12-24-bioelectronics-orientation': {
+        enTitle: 'Orientation Seminar: Bioelectronic Interfaces',
+        summary: ['Tüm öğrencilere açık. Eylüldeki uyum programına katılanlar özellikle bekleniyor.', 'Open to all students. September orientation participants are especially encouraged to attend.'],
+        officialUrl: 'https://www.eng.ankara.edu.tr/2026/12/11/%F0%9F%93%A2-fakultemiz-uyum-programi-seminerleri-devam-ediyor-hucrelerden-dokulara-biyoelektronik-arayuzler/'
       },
       'notice-2026-mta-ar-ge-kampi': {
         enTitle: 'MTA R&D Camp Application Deadline',
