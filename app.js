@@ -3172,6 +3172,30 @@ const CONFIG = {
       years: [3, 4],
       date: '2026-12-20'
     }, {
+      id: "notice-2027-field-elective-final",
+      title: "Alan Dışı Seçmeli Final Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-01-04"
+    }, {
+      id: "notice-2027-field-elective-resit",
+      title: "Alan Dışı Seçmeli Bütünleme Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-01-25"
+    }, {
+      id: "notice-2027-field-elective-three-single",
+      title: "Alan Dışı Seçmeli Üç/Tek Ders Sınavları",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-02-06"
+    }, {
+      id: "notice-2027-pfe-final",
+      title: "Pedagojik Formasyon Final Takvimi",
+      courseCode: 'GENEL',
+      years: [1, 2, 3, 4],
+      date: "2027-01-11"
+    }, {
       id: "notice-2027-gsf-gss-finals",
       title: "Güzel Sanatlar GSS Final Sınavları",
       courseCode: 'GENEL',
@@ -3226,6 +3250,30 @@ const CONFIG = {
     // Display details for verified department notices. The exam window is a
     // single agenda entry, not a course exam or a daily appointment.
     const CALENDAR_NOTICE_DETAILS = {
+      "notice-2027-field-elective-final": {
+        enTitle: "University-wide Elective Final Exams",
+        summary: ["Sadece üniversite alan dışı seçmeli dersleri için. Sınavlar yüz yüze; kesin gün ve saati dersin öğretim elemanı belirler. EEE bölüm final programı değildir.","Only for university-wide electives. Exams are in person; instructors set the exact day and time. This is not the EEE department exam schedule."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/16/universite-alan-disi-secmeli-ders-grubu-sinav-takvimi/",
+        endDate: "2027-01-10"
+      },
+      "notice-2027-field-elective-resit": {
+        enTitle: "University-wide Elective Resit Exams",
+        summary: ["Sadece üniversite alan dışı seçmeli dersleri için. Sınavlar yüz yüze; kesin gün ve saati dersin öğretim elemanı belirler. EEE bölüm final programı değildir.","Only for university-wide electives. Exams are in person; instructors set the exact day and time. This is not the EEE department exam schedule."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/16/universite-alan-disi-secmeli-ders-grubu-sinav-takvimi/",
+        endDate: "2027-01-31"
+      },
+      "notice-2027-field-elective-three-single": {
+        enTitle: "University-wide Elective Three/Single Course Exams",
+        summary: ["Sadece üniversite alan dışı seçmeli dersleri için. Sınavlar yüz yüze; kesin gün ve saati dersin öğretim elemanı belirler. EEE bölüm final programı değildir.","Only for university-wide electives. Exams are in person; instructors set the exact day and time. This is not the EEE department exam schedule."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/16/universite-alan-disi-secmeli-ders-grubu-sinav-takvimi/",
+        endDate: "2027-02-12"
+      },
+      "notice-2027-pfe-final": {
+        enTitle: "Pedagogical Formation Final Schedule",
+        summary: ["Yalnızca pedagojik formasyon derslerine kayıtlı öğrenciler için. Grubuna göre sınav, ödev teslimi veya dosya kontrolü ayrıntısını resmî takvimden kontrol et.","Only for students taking pedagogical formation courses. Check the official schedule for your group’s exam, assignment or file review."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/16/pedagojik-formasyon-egitimi-secmeli-dersleri-final-sinav-takvimi-3/",
+        endDate: "2027-01-15"
+      },
       "notice-2027-gsf-gss-finals": {
         enTitle: "Fine Arts GSS Final Exams",
         summary: ["Sadece ilgili Güzel Sanatlar sosyal seçmeli derslerine kayıtlı öğrenciler için. Ders ve şube saatini duyurudan kontrol et. EEE bölüm finalleri değildir.", "Only for students enrolled in the relevant Fine Arts social electives. Check your course and section in the notice. These are not EEE department finals."],
