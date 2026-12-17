@@ -3175,43 +3175,43 @@ const CONFIG = {
       id: "notice-2027-field-elective-final",
       title: "Alan Dışı Seçmeli Final Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-01-04"
     }, {
       id: "notice-2027-field-elective-resit",
       title: "Alan Dışı Seçmeli Bütünleme Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-01-25"
     }, {
       id: "notice-2027-field-elective-three-single",
       title: "Alan Dışı Seçmeli Üç/Tek Ders Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-02-06"
     }, {
       id: "notice-2027-pfe-final",
       title: "Pedagojik Formasyon Final Takvimi",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-01-11"
     }, {
       id: "notice-2027-gsf-gss-finals",
       title: "Güzel Sanatlar GSS Final Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-01-04"
     }, {
       id: "notice-2027-gsf-gss-makeups",
       title: "Güzel Sanatlar GSS Bütünleme Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-01-25"
     }, {
       id: "notice-2027-gsf-gss-three-course",
       title: "Güzel Sanatlar GSS Üç Ders Sınavları",
       courseCode: 'GENEL',
-      years: [1, 2, 3, 4],
+      years: [2, 3, 4],
       date: "2027-02-08"
     }, {
       id: "notice-2026-12-17-eee-seminar",
@@ -3406,6 +3406,12 @@ const CONFIG = {
       return `${day}${endDay ? '–' + endDay : ''} ${fullMonth ? getMonthName(month - 1) : getMonthShort(month - 1)}`;
     }
 
+    function compareCalendarEvents(a, b) {
+      return a.date.localeCompare(b.date)
+        || Number(Boolean(b.finalDetails)) - Number(Boolean(a.finalDetails))
+        || (a.time || '99:99').localeCompare(b.time || '99:99');
+    }
+
     function getCalendarEvents() {
       const notices = new Map([...OFFICIAL_CALENDAR_NOTICES, ...OFFICIAL_FALL_FINAL_EXAMS].map(event => [event.id, event]));
       const events = getAcademicEvents().filter(event => !notices.has(event.id));
@@ -3422,7 +3428,7 @@ const CONFIG = {
         const match = (event.courseCode || '').match(/^EEE(\d)/);
         if (match) return Number(match[1]) === calendarClassYear;
         return false;
-      });
+      }).sort(compareCalendarEvents);
     }
 
     function getAcademicEvents() {
@@ -3482,7 +3488,7 @@ const CONFIG = {
         const inVisibleMonths = e.date.startsWith(m1Str) || e.date.startsWith(m2Str);
         const isUpcomingOrToday = e.date >= todayDateStr;
         return inVisibleMonths && isUpcomingOrToday;
-      }).sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+      });
 
       return `
         <div id="academicCalendarContainer" class="admincn-card p-4 sm:p-5 select-none overflow-hidden">
