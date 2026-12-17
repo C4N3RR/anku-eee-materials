@@ -3343,7 +3343,55 @@ const CONFIG = {
       }
     };
 
+    // 2026–2027 güz finalleri: resmî PDF, 17 Aralık 2026.
+    const OFFICIAL_FALL_FINALS_PDF = "https://eee.ankara.edu.tr/wp-content/uploads/sites/223/2026/12/Final_Sinav_Programi_Ilan-16.12.2026.pdf";
+    const OFFICIAL_FALL_FINAL_EXAMS = [
+      [4,"10:00","","D1-D2",1,"TUR171","TUR101 / HIS101","Ortak Dersler","Common Courses"],
+      [4,"13:00","14:30","D1-D2-D3",1,"MTH0101","MTH0101","Matematik I","Calculus I"],
+      [4,"14:45","16:15","D1",4,"EEE4409","EEE4409","Makine Öğrenmesine Giriş","Introduction to Machine Learning"],
+      [5,"09:30","11:00","D4",4,"EEE4433","EEE4433","Bilgisayarlı Kontrol Sistemleri","Computer Controlled Systems"],
+      [5,"11:15","12:45","D1-D2-D3",3,"EEE3001","EEE3001","Elektronik I","Electronics I"],
+      [5,"14:45","16:15","D1-D2",2,"EEE2003","EEE2003","Mikroişlemciler","Microprocessors"],
+      [6,"09:30","11:00","D1-D2-D3",2,"MTH201","MTH201","Diferansiyel Denklemler","Differential Equations"],
+      [6,"11:15","12:45","D1",4,"EEE4441","EEE4441","Yüksek Gerilim Tekniği","High Voltage Technology"],
+      [6,"13:00","14:30","D1-D2",1,"PHY0107","PHY107","Fizik I","Physics I"],
+      [6,"14:45","16:15","D4",4,"EEE4011","EEE4011","Mikrodalga Laboratuvarı II","Microwave Laboratory II"],
+      [7,"09:30","11:00","D1-D2-D3",3,"EEE3007","EEE3007","Elektromekanik Enerji Dönüşümü","Electromechanical Energy Conversion"],
+      [7,"13:00","14:30","D1-D2",2,"EEE2005","EEE2005","Mikroişlemciler Laboratuvarı","Microprocessors Lab"],
+      [7,"14:45","16:15","D1-D2",4,"EEE4447","EEE4447 / EEE427","Haberleşme Teorisi","Communication Theory"],
+      [8,"09:30","11:00","D1-D2-D3",2,"EEE2001","EEE2001","Devre Analizi I","Circuit Analysis I"],
+      [8,"11:15","12:45","Biyomedikal Mühendisliği derslikleri",4,"EEE4091","EEE4091","İş Sağlığı ve Güvenliği","Occupational Health and Safety","Biomedical Engineering classrooms"],
+      [8,"13:45","","D1-D2-D3",1,"MTH103","MTH103","Lineer Cebir","Linear Algebra"],
+      [8,"14:45","16:15","D1",4,"EEE4007","EEE4007","Modelleme ve Simülasyon","Modeling and Simulation"],
+      [11,"09:30","11:00","D1",4,"EEE4445","EEE425 / EEE4445","Güç Elektroniği","Power Electronics"],
+      [11,"13:00","14:30","D1-D2-D3",3,"EEE3003","EEE3003","Elektronik Laboratuvarı I","Electronics Laboratory I"],
+      [11,"14:45","16:15","D1",1,"EEE1001","EEE1001","Elektrik-Elektronik Mühendisliğine Giriş","Introduction to EEE"],
+      [12,"09:30","11:00","D1-D2",2,"EEE2007","EEE2007","Mühendislik Matematiği","Engineering Mathematics"],
+      [12,"13:00","14:30","D1",4,"EEE4015","EEE4015","Nesnelerin İnternetine Giriş","Introduction to the Internet of Things"],
+      [12,"14:45","16:15","D1-D2-D3",3,"EEE3005","EEE3005 / EEE2215","Elektromanyetik Dalgalar","Electromagnetic Waves"],
+      [13,"09:30","11:00","D2",4,"EEE4003","EEE4003","Optoelektronik","Optoelectronics"],
+      [13,"11:15","12:45","D1",1,"CHM109","CHM109","Genel Kimya","General Chemistry"],
+      [13,"13:00","14:30","D1-D2-D3-D4",3,"EEE3009","EEE3009","Sinyaller ve Sistemler","Signals and Systems"],
+      [14,"09:30","11:00","D2",4,"EEE4019","EEE4019","Haberleşme Laboratuvarı II","Communications Laboratory II"],
+      [14,"13:00","14:30","D4",4,"EEE4009","EEE4009","Mikrodalgalar II","Microwaves II"],
+      [15,"09:30","11:00","D2",4,"EEE4005","EEE4005","Optoelektronik Laboratuvarı","Optoelectronics Laboratory"],
+      [15,"13:00","14:30","D4",4,"EEE4013","EEE4013","Biyomedikal Mühendisliğine Giriş","Introduction to Biomedical Engineering"]
+    ].map(([day, time, endTime, location, year, courseCode, codeLabel, nameTr, nameEn, locationEn = location]) => ({
+      id: 'final-2026-fall-' + courseCode.toLowerCase(),
+      title: codeLabel + ' · ' + nameTr + ' Finali',
+      courseCode, year, date: '2027-01-' + String(day).padStart(2, '0'), time, location,
+      finalDetails: {
+        enTitle: codeLabel + ' · ' + nameEn + ' Final',
+        summary: [
+          (endTime ? time + '–' + endTime : time) + ' · Derslik: ' + location,
+          (endTime ? time + '–' + endTime : time) + ' · Room: ' + locationEn
+        ],
+        officialUrl: OFFICIAL_FALL_FINALS_PDF
+      }
+    }));
+
     function getCalendarNotice(ev) {
+      if (ev.finalDetails) return ev.finalDetails;
       return Object.hasOwn(CALENDAR_NOTICE_DETAILS, ev.id) ? CALENDAR_NOTICE_DETAILS[ev.id] : null;
     }
 
@@ -3359,7 +3407,7 @@ const CONFIG = {
     }
 
     function getCalendarEvents() {
-      const notices = new Map(OFFICIAL_CALENDAR_NOTICES.map(event => [event.id, event]));
+      const notices = new Map([...OFFICIAL_CALENDAR_NOTICES, ...OFFICIAL_FALL_FINAL_EXAMS].map(event => [event.id, event]));
       const events = getAcademicEvents().filter(event => !notices.has(event.id));
       return [...events, ...notices.values()].filter(event => {
         if (Array.isArray(event.years)) return event.years.includes(calendarClassYear);
@@ -3444,9 +3492,10 @@ const CONFIG = {
             </button>
             <button type="button" class="portal-btn" data-portal-click="openAcademicTimetable" data-portal-click-args="[]"><i data-lucide="calendar-days" class="size-3.5 shrink-0"></i> <span>${trEn('Akademik Takvim', 'Academic Calendar')}</span></button>
             ${window.portalCanEdit?.() ? '<button type="button" data-portal-click="portalOpenCalendar" data-portal-click-args="[]" class="portal-btn"><i data-lucide="calendar-plus" class="size-3.5 shrink-0"></i> <span>' + trEn('Tarih ekle', 'Add date') + '</span></button>' : ''}
+            <a href="${esc(OFFICIAL_FALL_FINALS_PDF)}" target="_blank" rel="noopener noreferrer" class="portal-btn"><i data-lucide="file-text" class="size-3.5 shrink-0"></i><span>${trEn('Final Programı (PDF)', 'Final Schedule (PDF)')}</span></a>
             <a href="assets/calendars/eee_${calendarClassYear}_sinif_ara_sinavlar.ics" download class="portal-btn calendar-export-button" title="${trEn(`${calendarClassYear}. Sınıf Ara Sınav Takvimini Aktar`, `Export ${formatClassOrdinal(calendarClassYear)} Exam Calendar`)}">
               <i data-lucide="calendar-arrow-down" class="size-3.5 shrink-0"></i>
-              <span>${trEn('Takvimi Aktar', 'Export Calendar')}</span>
+              <span>${trEn('Vize Takvimini Aktar', 'Export Midterms')}</span>
             </a>
           </div>
           <div class="flex flex-col lg:flex-row items-stretch">
