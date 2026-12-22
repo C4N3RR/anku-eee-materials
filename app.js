@@ -3153,11 +3153,12 @@ const CONFIG = {
     // Official public notices are independent of the admin-published calendar.
     const OFFICIAL_CALENDAR_NOTICES = [{
       id: 'notice-2026-12-24-bioelectronics-orientation',
-      title: 'Uyum Semineri: Biyoelektronik Arayüzler',
+      title: 'Jinan Üniversitesi Tanıtımı / Biyoelektronik Arayüzler',
       courseCode: 'GENEL',
       years: [1, 2, 3, 4],
       date: '2026-12-24',
-      time: '13:30'
+      time: '13:00',
+      location: 'Jeoloji Mühendisliği Konferans Salonu'
     }, {
       id: 'notice-2026-mta-ar-ge-kampi',
       title: 'MTA Ar-Ge Kampı Son Başvuru',
@@ -3313,9 +3314,9 @@ const CONFIG = {
         officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/08/lisansustu-seminer-takvimi-guncellendi/"
       },
       'notice-2026-12-24-bioelectronics-orientation': {
-        enTitle: 'Orientation Seminar: Bioelectronic Interfaces',
-        summary: ['Tüm öğrencilere açık. Eylüldeki uyum programına katılanlar özellikle bekleniyor.', 'Open to all students. September orientation participants are especially encouraged to attend.'],
-        officialUrl: 'https://www.eng.ankara.edu.tr/2026/12/11/%F0%9F%93%A2-fakultemiz-uyum-programi-seminerleri-devam-ediyor-hucrelerden-dokulara-biyoelektronik-arayuzler/'
+        enTitle: 'Jinan University Information Session / Bioelectronic Interfaces',
+        summary: ['Tüm öğrencilere açık. 13.00’te Jinan Üniversitesi tanıtımı ve Çin Hükümeti bursu/araştırma olanakları anlatılacak; ardından “Hücrelerden Dokulara Biyoelektronik Arayüzler” semineri yapılacak.', 'Open to all students. At 13:00, the Jinan University information session will cover Chinese Government scholarships and research opportunities, followed by the “Bioelectronic Interfaces from Cells to Tissues” seminar.'],
+        officialUrl: 'https://eee.ankara.edu.tr/tr/2026/12/18/uyum-programi-aralik-ayi-semineri-yer-ve-saat-degisikligi/'
       },
       'notice-2026-mta-ar-ge-kampi': {
         enTitle: 'MTA R&D Camp Application Deadline',
