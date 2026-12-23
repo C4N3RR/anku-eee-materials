@@ -3191,6 +3191,24 @@ const CONFIG = {
       years: [2, 3, 4],
       date: "2027-02-06"
     }, {
+      id: "notice-2027-gsf-ads-final",
+      title: "Güzel Sanatlar Alan Dışı Seçmeli Final Sınavları",
+      courseCode: 'GENEL',
+      years: [2, 3, 4],
+      date: "2027-01-07"
+    }, {
+      id: "notice-2027-gsf-ads-resit",
+      title: "Güzel Sanatlar Alan Dışı Seçmeli Bütünleme Sınavları",
+      courseCode: 'GENEL',
+      years: [2, 3, 4],
+      date: "2027-01-28"
+    }, {
+      id: "notice-2027-gsf-ads-three-course",
+      title: "Güzel Sanatlar Alan Dışı Seçmeli Üç Ders Sınavları",
+      courseCode: 'GENEL',
+      years: [2, 3, 4],
+      date: "2027-02-08"
+    }, {
       id: "notice-2027-pfe-final",
       title: "Pedagojik Formasyon Final Takvimi",
       courseCode: 'GENEL',
@@ -3268,6 +3286,24 @@ const CONFIG = {
         summary: ["Sadece üniversite alan dışı seçmeli dersleri için. Sınavlar yüz yüze; kesin gün ve saati dersin öğretim elemanı belirler. EEE bölüm final programı değildir.","Only for university-wide electives. Exams are in person; instructors set the exact day and time. This is not the EEE department exam schedule."],
         officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/16/universite-alan-disi-secmeli-ders-grubu-sinav-takvimi/",
         endDate: "2027-02-12"
+      },
+      "notice-2027-gsf-ads-final": {
+        enTitle: "Fine Arts Out-of-field Elective Final Exams",
+        summary: ["Sadece ilgili SBUS ve SSUE kodlu Güzel Sanatlar alan dışı seçmeli derslerine kayıtlı öğrenciler için. Ders, şube, saat ve sınav yerini resmî duyurudaki ilgili listeden kontrol et.", "Only for students enrolled in the relevant SBUS and SSUE Fine Arts out-of-field electives. Check the official list for the course, section, time and room."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/22/universite-alan-disi-secmeli-dersler-sinav-tarihleri/",
+        endDate: "2027-01-10"
+      },
+      "notice-2027-gsf-ads-resit": {
+        enTitle: "Fine Arts Out-of-field Elective Resit Exams",
+        summary: ["Sadece ilgili SBUS ve SSUE kodlu Güzel Sanatlar alan dışı seçmeli derslerine kayıtlı öğrenciler için. Ders, şube, saat ve sınav yerini resmî duyurudaki ilgili listeden kontrol et.", "Only for students enrolled in the relevant SBUS and SSUE Fine Arts out-of-field electives. Check the official list for the course, section, time and room."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/22/universite-alan-disi-secmeli-dersler-sinav-tarihleri/",
+        endDate: "2027-01-29"
+      },
+      "notice-2027-gsf-ads-three-course": {
+        enTitle: "Fine Arts Out-of-field Elective Three-Course Exams",
+        summary: ["Sadece ilgili SBUS ve SSUE kodlu Güzel Sanatlar alan dışı seçmeli derslerine kayıtlı öğrenciler için. Ders, şube, saat ve sınav yerini resmî duyurudaki ilgili listeden kontrol et.", "Only for students enrolled in the relevant SBUS and SSUE Fine Arts out-of-field electives. Check the official list for the course, section, time and room."],
+        officialUrl: "https://eee.ankara.edu.tr/tr/2026/12/22/universite-alan-disi-secmeli-dersler-sinav-tarihleri/",
+        endDate: "2027-02-13"
       },
       "notice-2027-pfe-final": {
         enTitle: "Pedagogical Formation Final Schedule",
