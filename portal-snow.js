@@ -266,13 +266,15 @@
     if (bctx && typeof bctx.createRadialGradient === 'function') {
       const gradient = bctx.createRadialGradient(32, 32, 0, 32, 32, 32);
       if (dark) {
-        gradient.addColorStop(0, '#f5f8ff');
-        gradient.addColorStop(0.38, '#dce9fb');
-        gradient.addColorStop(1, 'rgba(220,233,251,0)');
+        gradient.addColorStop(0, '#ffffff');
+        gradient.addColorStop(0.48, '#eef5ff');
+        gradient.addColorStop(0.74, 'rgba(216,234,255,0.45)');
+        gradient.addColorStop(1, 'rgba(216,234,255,0)');
       } else {
-        gradient.addColorStop(0, '#d2e3f4');
-        gradient.addColorStop(0.45, '#7d9fc2');
-        gradient.addColorStop(1, 'rgba(125,159,194,0)');
+        gradient.addColorStop(0, '#e8f2fc');
+        gradient.addColorStop(0.52, '#8cb0d4');
+        gradient.addColorStop(0.78, 'rgba(104,142,182,0.48)');
+        gradient.addColorStop(1, 'rgba(104,142,182,0)');
       }
       bctx.fillStyle = gradient;
       if (typeof bctx.fillRect === 'function') bctx.fillRect(0, 0, 64, 64);
@@ -284,25 +286,27 @@
 
       // Soft center frost glow / highlight (separate path from crystal arms)
       if (typeof cctx.createRadialGradient === 'function') {
-        const coreGlow = cctx.createRadialGradient(0, 0, 0, 0, 0, 14);
+        const coreGlow = cctx.createRadialGradient(0, 0, 0, 0, 0, 18);
         if (dark) {
-          coreGlow.addColorStop(0, 'rgba(220,236,255,0.45)');
-          coreGlow.addColorStop(1, 'rgba(220,236,255,0)');
+          coreGlow.addColorStop(0, 'rgba(255,255,255,0.65)');
+          coreGlow.addColorStop(0.5, 'rgba(220,238,255,0.28)');
+          coreGlow.addColorStop(1, 'rgba(220,238,255,0)');
         } else {
-          coreGlow.addColorStop(0, 'rgba(255,255,255,0.85)');
+          coreGlow.addColorStop(0, 'rgba(255,255,255,0.92)');
+          coreGlow.addColorStop(0.55, 'rgba(116,154,192,0.28)');
           coreGlow.addColorStop(1, 'rgba(92,128,166,0)');
         }
         cctx.fillStyle = coreGlow;
         if (typeof cctx.beginPath === 'function') {
           cctx.beginPath();
-          cctx.arc && cctx.arc(0, 0, 14, 0, Math.PI * 2);
+          cctx.arc && cctx.arc(0, 0, 18, 0, Math.PI * 2);
           cctx.fill && cctx.fill();
         }
       }
 
-      // Crisp 6-pointed dendritic arms with outward 60-degree chevrons
-      cctx.strokeStyle = dark ? '#eef5ff' : '#5c80a6';
-      cctx.lineWidth = dark ? 3.2 : 3.4;
+      // Crisp 6-pointed dendritic arms with double outward 60-degree chevrons
+      cctx.strokeStyle = dark ? '#ffffff' : '#4f78a3';
+      cctx.lineWidth = dark ? 3.0 : 3.2;
       cctx.lineCap = 'round';
       cctx.lineJoin = 'round';
       if (typeof cctx.beginPath === 'function') {
@@ -310,19 +314,24 @@
         const chevronAngle = Math.PI / 3;
         for (let arm = 0; arm < 6; arm += 1) {
           const angle = arm * (Math.PI / 3);
-          const tipX = Math.cos(angle) * 26;
-          const tipY = Math.sin(angle) * 26;
+          const tipX = Math.cos(angle) * 28;
+          const tipY = Math.sin(angle) * 28;
           cctx.moveTo && cctx.moveTo(0, 0);
           cctx.lineTo && cctx.lineTo(tipX, tipY);
 
-          const branchStart = 15;
-          const branchLen = 9.5;
-          const bx = Math.cos(angle) * branchStart;
-          const by = Math.sin(angle) * branchStart;
-          cctx.moveTo && cctx.moveTo(bx, by);
-          cctx.lineTo && cctx.lineTo(bx + Math.cos(angle + chevronAngle) * branchLen, by + Math.sin(angle + chevronAngle) * branchLen);
-          cctx.moveTo && cctx.moveTo(bx, by);
-          cctx.lineTo && cctx.lineTo(bx + Math.cos(angle - chevronAngle) * branchLen, by + Math.sin(angle - chevronAngle) * branchLen);
+          const bx1 = Math.cos(angle) * 12.5;
+          const by1 = Math.sin(angle) * 12.5;
+          cctx.moveTo && cctx.moveTo(bx1, by1);
+          cctx.lineTo && cctx.lineTo(bx1 + Math.cos(angle + chevronAngle) * 7.5, by1 + Math.sin(angle + chevronAngle) * 7.5);
+          cctx.moveTo && cctx.moveTo(bx1, by1);
+          cctx.lineTo && cctx.lineTo(bx1 + Math.cos(angle - chevronAngle) * 7.5, by1 + Math.sin(angle - chevronAngle) * 7.5);
+
+          const bx2 = Math.cos(angle) * 20;
+          const by2 = Math.sin(angle) * 20;
+          cctx.moveTo && cctx.moveTo(bx2, by2);
+          cctx.lineTo && cctx.lineTo(bx2 + Math.cos(angle + chevronAngle) * 6.5, by2 + Math.sin(angle + chevronAngle) * 6.5);
+          cctx.moveTo && cctx.moveTo(bx2, by2);
+          cctx.lineTo && cctx.lineTo(bx2 + Math.cos(angle - chevronAngle) * 6.5, by2 + Math.sin(angle - chevronAngle) * 6.5);
         }
         cctx.stroke && cctx.stroke();
       }
@@ -330,28 +339,30 @@
     }
 
     if (sctx) {
-      const halo = sctx.createRadialGradient && sctx.createRadialGradient(32, 32, 0, 32, 32, 28);
+      const halo = sctx.createRadialGradient && sctx.createRadialGradient(32, 32, 0, 32, 32, 30);
       if (halo) {
         if (dark) {
-          halo.addColorStop(0, 'rgba(255,244,214,0.82)');
+          halo.addColorStop(0, 'rgba(255,246,218,0.92)');
+          halo.addColorStop(0.5, 'rgba(240,202,124,0.42)');
           halo.addColorStop(1, 'rgba(232,194,116,0)');
         } else {
-          halo.addColorStop(0, 'rgba(184,130,52,0.58)');
+          halo.addColorStop(0, 'rgba(196,136,42,0.72)');
+          halo.addColorStop(0.5, 'rgba(196,136,42,0.28)');
           halo.addColorStop(1, 'rgba(184,130,52,0)');
         }
         sctx.fillStyle = halo;
         sctx.fillRect && sctx.fillRect(0, 0, 64, 64);
       }
-      sctx.fillStyle = dark ? '#fff4d6' : '#d9a44b';
+      sctx.fillStyle = dark ? '#fff8e1' : '#d99c38';
       sctx.beginPath && sctx.beginPath();
-      sctx.moveTo && sctx.moveTo(32, 6);
-      sctx.lineTo && sctx.lineTo(36.5, 27.5);
-      sctx.lineTo && sctx.lineTo(58, 32);
-      sctx.lineTo && sctx.lineTo(36.5, 36.5);
-      sctx.lineTo && sctx.lineTo(32, 58);
-      sctx.lineTo && sctx.lineTo(27.5, 36.5);
-      sctx.lineTo && sctx.lineTo(6, 32);
-      sctx.lineTo && sctx.lineTo(27.5, 27.5);
+      sctx.moveTo && sctx.moveTo(32, 4);
+      sctx.lineTo && sctx.lineTo(37.5, 26.5);
+      sctx.lineTo && sctx.lineTo(60, 32);
+      sctx.lineTo && sctx.lineTo(37.5, 37.5);
+      sctx.lineTo && sctx.lineTo(32, 60);
+      sctx.lineTo && sctx.lineTo(26.5, 37.5);
+      sctx.lineTo && sctx.lineTo(4, 32);
+      sctx.lineTo && sctx.lineTo(26.5, 26.5);
       sctx.closePath && sctx.closePath();
       sctx.fill && sctx.fill();
     }
@@ -369,9 +380,9 @@
   function calculateBudget() {
     viewportSize();
     const mobile = width < 640 || mediaMatches('(pointer: coarse)');
-    const raw = Math.round((width * height) / (mobile ? 16000 : 22000));
-    const min = mobile ? 24 : 42;
-    const max = mobile ? 42 : 85;
+    const raw = Math.round((width * height) / (mobile ? 12000 : 16500));
+    const min = mobile ? 32 : 58;
+    const max = mobile ? 56 : 110;
     return Math.max(min, Math.min(max, raw));
   }
 
@@ -382,13 +393,13 @@
   function chooseSprite(layer) {
     const roll = Math.random();
     if (layer === 'far') return 'bokeh';
-    if (layer === 'mid') return roll < 0.45 ? 'bokeh' : (roll < 0.88 ? 'crystal' : 'sparkle');
-    return roll < 0.35 ? 'bokeh' : (roll < 0.85 ? 'crystal' : 'sparkle');
+    if (layer === 'mid') return roll < 0.42 ? 'bokeh' : (roll < 0.88 ? 'crystal' : 'sparkle');
+    return roll < 0.30 ? 'bokeh' : (roll < 0.85 ? 'crystal' : 'sparkle');
   }
 
   function layerForIndex(index, budget) {
-    const farCount = Math.round(budget * 0.5);
-    const midCount = Math.round(budget * 0.35);
+    const farCount = Math.round(budget * 0.42);
+    const midCount = Math.round(budget * 0.38);
     if (index < farCount) return 'far';
     if (index < farCount + midCount) return 'mid';
     return 'near';
@@ -397,12 +408,12 @@
   function particleAlpha(layer, alphaNorm) {
     const dark = theme === 'dark';
     if (layer === 'far') {
-      return dark ? (0.20 + alphaNorm * 0.16) : (0.24 + alphaNorm * 0.14);
+      return dark ? (0.34 + alphaNorm * 0.20) : (0.34 + alphaNorm * 0.18);
     }
     if (layer === 'mid') {
-      return dark ? (0.36 + alphaNorm * 0.20) : (0.32 + alphaNorm * 0.16);
+      return dark ? (0.56 + alphaNorm * 0.22) : (0.50 + alphaNorm * 0.20);
     }
-    return dark ? (0.48 + alphaNorm * 0.20) : (0.38 + alphaNorm * 0.16);
+    return dark ? (0.72 + alphaNorm * 0.20) : (0.62 + alphaNorm * 0.18);
   }
 
   function makeParticle(layer) {
@@ -410,19 +421,19 @@
     const isMid = layer === 'mid';
     const sprite = chooseSprite(layer);
     let radius;
-    if (isFar) radius = randomBetween(1.1, 2.0);
-    else if (isMid) radius = sprite === 'crystal' ? randomBetween(3.2, 4.6) : randomBetween(2.1, 3.5);
-    else radius = sprite === 'crystal' ? randomBetween(4.8, 6.2) : randomBetween(3.6, 5.2);
-    const maxRot = isMid ? 0.22 : 0.34;
+    if (isFar) radius = randomBetween(2.2, 3.6);
+    else if (isMid) radius = sprite === 'crystal' ? randomBetween(6.2, 9.2) : sprite === 'sparkle' ? randomBetween(4.8, 7.2) : randomBetween(3.8, 5.8);
+    else radius = sprite === 'crystal' ? randomBetween(9.5, 13.5) : sprite === 'sparkle' ? randomBetween(7.0, 10.5) : randomBetween(6.2, 9.0);
+    const maxRot = isMid ? 0.24 : 0.36;
     const x = randomBetween(-radius, width + radius);
     return {
       x,
       baseX: x,
       y: randomBetween(0, height),
       radius,
-      speed: isFar ? randomBetween(14, 24) : isMid ? randomBetween(26, 42) : randomBetween(44, 62),
+      speed: isFar ? randomBetween(18, 28) : isMid ? randomBetween(32, 50) : randomBetween(52, 74),
       alphaNorm: Math.random(),
-      swayAmp: isFar ? randomBetween(8, 16) : isMid ? randomBetween(16, 28) : randomBetween(24, 40),
+      swayAmp: isFar ? randomBetween(10, 18) : isMid ? randomBetween(18, 32) : randomBetween(26, 44),
       swayFreq: randomBetween(0.45, 0.9),
       phase: randomBetween(0, Math.PI * 2),
       rotation: isFar ? 0 : randomBetween(0, Math.PI * 2),
