@@ -431,16 +431,42 @@
   }
   byId('portalFeedbackButton').onclick=openFeedback;
   const settingsDialog=makeDialog('portalSettingsDialog','Ayarlar','Görünüm ve yönetici hesabı');
+  const isSnowEnabled=detail=>{
+    if(typeof detail?.enabled==='boolean')return detail.enabled;
+    if(typeof window.PortalSnow?.isEnabled==='function')return !!window.PortalSnow.isEnabled();
+    return document.documentElement.getAttribute('data-portal-snow-active')==='true';
+  };
   function openSettings(){
+    const prevFocusId=settingsDialog.open&&settingsDialog.contains(document.activeElement)?document.activeElement.id:'';
+    const hadFocusInDialog=settingsDialog.open&&settingsDialog.contains(document.activeElement);
     setDialogTitle(settingsDialog,L('Ayarlar','Settings'),L('Görünüm ve yönetici hesabı','Appearance and admin account'));
-    settingsDialog.querySelector('.portal-modal-body').innerHTML=`<div class="portal-form"><div class="portal-admin-row"><div><h3>${L('Görünüm','Appearance')}</h3><p>${L('Açık ve koyu tema arasında geçiş yap.','Switch between light and dark theme.')}</p></div><button type="button" class="portal-btn" id="portalTheme">${L('Temayı değiştir','Toggle theme')}</button></div><div class="portal-admin-row"><div><h3>${L('Dil','Language')}</h3><p>${L('Arayüz dilini seç.','Choose the interface language.')}</p></div><button type="button" class="portal-btn" id="portalLangToggle">${L('English','Türkçe')}</button></div><div class="portal-admin-row"><div><h3>${admin?L('Yönetici hesabı','Admin account'):L('Admin girişi','Admin login')}</h3><p>${admin?escape(session?.user?.email||L('Yönetici oturumu açık','Admin session active')):L('İçerikleri, önerileri ve takvimi yönet.','Manage content, suggestions and the calendar.')}</p></div><button type="button" class="portal-btn portal-btn-primary" id="portalOpenAdmin">${admin?L('Paneli aç','Open panel'):L('Giriş yap','Sign in')}</button></div>${admin?`<button type="button" class="portal-btn" id="portalLogout">${L('Çıkış yap','Sign out')}</button>`:''}<div id="portalSettingsStatus" role="status" class="portal-status"></div></div>`;
+    const snowWindowActive=!!window.PortalSnow?.isWindowActive?.();
+    const snowOn=snowWindowActive&&isSnowEnabled();
+    const snowRow=snowWindowActive?`<div class="portal-admin-row"><div><h3>${L('Yılbaşı kar yağışı','New Year snowfall')}</h3><p>${L('Sayfa üzerinde hafif kar yağışı efektini aç veya kapat.','Turn the subtle festive snowfall effect on or off.')}</p></div><button type="button" class="portal-btn" id="portalSnowToggle" aria-pressed="${snowOn?'true':'false'}">${snowOn?L('Açık','On'):L('Kapalı','Off')}</button></div>`:'';
+    settingsDialog.querySelector('.portal-modal-body').innerHTML=`<div class="portal-form"><div class="portal-admin-row"><div><h3>${L('Görünüm','Appearance')}</h3><p>${L('Açık ve koyu tema arasında geçiş yap.','Switch between light and dark theme.')}</p></div><button type="button" class="portal-btn" id="portalTheme">${L('Temayı değiştir','Toggle theme')}</button></div>${snowRow}<div class="portal-admin-row"><div><h3>${L('Dil','Language')}</h3><p>${L('Arayüz dilini seç.','Choose the interface language.')}</p></div><button type="button" class="portal-btn" id="portalLangToggle">${L('English','Türkçe')}</button></div><div class="portal-admin-row"><div><h3>${admin?L('Yönetici hesabı','Admin account'):L('Admin girişi','Admin login')}</h3><p>${admin?escape(session?.user?.email||L('Yönetici oturumu açık','Admin session active')):L('İçerikleri, önerileri ve takvimi yönet.','Manage content, suggestions and the calendar.')}</p></div><button type="button" class="portal-btn portal-btn-primary" id="portalOpenAdmin">${admin?L('Paneli aç','Open panel'):L('Giriş yap','Sign in')}</button></div>${admin?`<button type="button" class="portal-btn" id="portalLogout">${L('Çıkış yap','Sign out')}</button>`:''}<div id="portalSettingsStatus" role="status" class="portal-status"></div></div>`;
     byId('portalTheme').onclick=()=>byId('themeToggleBtn').click();
+    const snowToggle=byId('portalSnowToggle');
+    if(snowToggle)snowToggle.onclick=()=>window.PortalSnow?.toggle?.();
     byId('portalLangToggle').onclick=()=>window.setPortalLanguage?.(window.getPortalLang?.()==='en'?'tr':'en');
     byId('portalOpenAdmin').onclick=()=>{settingsDialog.close();admin?openAdmin():openLogin();};
     if(admin)byId('portalLogout').onclick=async()=>{try{await request('/auth/v1/logout',{method:'POST',auth:true});}catch{}endAdminSession();renderPublic();openSettings();};
     show(settingsDialog);
+    if(hadFocusInDialog){
+      const restored=(prevFocusId&&byId(prevFocusId))||settingsDialog.querySelector('.portal-modal-head button');
+      restored?.focus?.();
+    }
   }
   byId('portalSettingsButton').onclick=openSettings;
+  window.addEventListener('portal-snow-change',event=>{
+    if(!settingsDialog.open)return;
+    const snowWindowActive=!!window.PortalSnow?.isWindowActive?.();
+    const btn=byId('portalSnowToggle');
+    if(Boolean(btn)!==snowWindowActive){openSettings();return;}
+    if(!btn)return;
+    const snowOn=isSnowEnabled(event?.detail);
+    btn.setAttribute('aria-pressed',snowOn?'true':'false');
+    btn.textContent=snowOn?L('Açık','On'):L('Kapalı','Off');
+  });
   const loginDialog=makeDialog('portalLoginDialog','Admin girişi','Yalnızca yetkili yönetici hesabı içerikleri değiştirebilir.');
   function openLogin(){
     setDialogTitle(loginDialog,L('Admin girişi','Admin Login'),L('Yalnızca yetkili yönetici hesabı içerikleri değiştirebilir.','Only the authorized admin account can change content.'));

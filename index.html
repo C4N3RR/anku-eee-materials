@@ -1397,6 +1397,8 @@
   <link rel="stylesheet" href="portal-brand.css?v=3">
   <script src="portal-noel.js?v=20261203"></script>
   <link rel="stylesheet" href="portal-noel.css?v=20261203">
+  <script src="portal-snow.js?v=20261231-snow"></script>
+  <link rel="stylesheet" href="portal-snow.css?v=20261231-snow">
 </head>
 <body class="flex min-h-svh w-full flex-auto flex-col bg-background text-foreground select-none">
   <div id="portalIntroOverlay" aria-hidden="true" data-play-once>
@@ -1613,6 +1615,18 @@
               class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition"
             >
               <i data-lucide="refresh-cw" class="size-4"></i>
+            </button>
+
+            <button
+              id="snowToggleBtn"
+              type="button"
+              hidden
+              title="Kar yağışı"
+              aria-label="Yılbaşı kar yağışı"
+              aria-pressed="false"
+              class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition"
+            >
+              <i data-lucide="snowflake" class="size-4"></i>
             </button>
 
             <button
@@ -1931,6 +1945,6 @@
   <script src="practice-questions.js?v=3"></script>
   <script src="practice-panel.js"></script>
   <script src="app.js?v=20261223-gsf-ads"></script>
-  <script src="portal-admin.js?v=20261115-calendar-zoom"></script>
+  <script src="portal-admin.js?v=20261231-snow"></script>
 </body>
 </html>

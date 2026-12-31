@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anku-eee-shell-v69';
+const CACHE_NAME = 'anku-eee-shell-v70';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -8,11 +8,11 @@ const PRECACHE_URLS = [
   './privacy.html',
   './site.webmanifest',
   './portal-admin.css?v=20261115-calendar-zoom',
-  './portal-admin.js?v=20261115-calendar-zoom',
+  './portal-admin.js?v=20261231-snow',
   './portal-config.js',
   './portal-security.js?v=20261102-exam-calendar',
-  './app.js?v=20261108-toolbar-layout',
-  './app.js?v=20261213-mta-deadline',
+  './app.js?v=20261115-eee1001-workshop',
+  './app.js?v=20261223-gsf-ads',
   './portal-intro.js?v=4',
   './practice-questions.js?v=3',
   './practice-panel.js',
@@ -20,6 +20,8 @@ const PRECACHE_URLS = [
   './portal-noel.js?v=20261203',
   './portal-noel.css?v=20261203',
   './assets/portal-noel.svg',
+  './portal-snow.js?v=20261231-snow',
+  './portal-snow.css?v=20261231-snow',
   './portal-favicon.svg',
   './assets/portal-icon-32.png',
   './assets/portal-icon-180.png',
