@@ -432,6 +432,37 @@
       overflow: hidden;
       overscroll-behavior: contain;
     }
+    #viewerModal::backdrop {
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html.viewer-modal-open,
+    html.viewer-modal-open body {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    @media (max-width: 767px), (pointer: coarse) {
+      dialog::backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      #viewerModal[open] {
+        width: 100vw;
+        width: 100dvw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      #viewerModal::backdrop {
+        background-color: #09090b;
+      }
+    }
 
     /* 10. Semantic Indeterminate <progress> Spinner (modern-web-guidance: spinner) */
     progress.loading-spinner:indeterminate::-webkit-progress-bar {
@@ -1380,8 +1411,10 @@
     }
   </style>
   <link rel="stylesheet" href="portal-brand.css?v=3">
-  <script src="portal-snow.js?v=20270101-scroll"></script>
-  <link rel="stylesheet" href="portal-snow.css?v=20270101-scroll">
+  <script src="portal-snow.js?v=20270101-mobile-pdf"></script>
+  <link rel="stylesheet" href="portal-snow.css?v=20270101-mobile-pdf">
+  <link rel="stylesheet" href="portal-pdf-viewer.css?v=20270101-mobile-pdf">
+  <script src="portal-pdf-viewer.js?v=20270101-mobile-pdf"></script>
 </head>
 <body class="flex min-h-svh w-full flex-auto flex-col bg-background text-foreground select-none">
   <div id="portalIntroOverlay" aria-hidden="true">
@@ -1927,7 +1960,7 @@
   <!-- ================= JAVASCRIPT APPLICATION CODE ================= -->
   <script src="practice-questions.js?v=3"></script>
   <script src="practice-panel.js"></script>
-  <script src="app.js?v=20270101-scroll"></script>
+  <script src="app.js?v=20270101-mobile-pdf"></script>
   <script src="portal-admin.js?v=20261231-snow"></script>
 </body>
 </html>

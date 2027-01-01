@@ -27,6 +27,11 @@
   transition: opacity 320ms ease-out;
 }
 
+:root.viewer-modal-open #portalSnowCanvas {
+  display: none !important;
+  will-change: auto !important;
+}
+
 :root:not([data-portal-snow]) #snowToggleBtn,
 #snowToggleBtn[hidden] {
   display: none !important;

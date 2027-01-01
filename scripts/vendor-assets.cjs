@@ -23,3 +23,17 @@ const fontsDest = path.join(katexVendorDir, 'fonts');
 if (fs.existsSync(fontsSrc)) {
   fs.cpSync(fontsSrc, fontsDest, { recursive: true });
 }
+
+// PDF.js (legacy ESM build, named .js for universal text/javascript MIME support)
+const pdfjsVendorDir = 'assets/vendor/pdfjs';
+fs.mkdirSync(pdfjsVendorDir, { recursive: true });
+fs.copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.min.mjs', path.join(pdfjsVendorDir, 'pdf.min.js'));
+fs.copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', path.join(pdfjsVendorDir, 'pdf.worker.min.js'));
+if (fs.existsSync('node_modules/pdfjs-dist/LICENSE')) {
+  fs.copyFileSync('node_modules/pdfjs-dist/LICENSE', path.join(pdfjsVendorDir, 'LICENSE'));
+}
+const standardFontsSrc = 'node_modules/pdfjs-dist/standard_fonts';
+const standardFontsDest = path.join(pdfjsVendorDir, 'standard_fonts');
+if (fs.existsSync(standardFontsSrc)) {
+  fs.cpSync(standardFontsSrc, standardFontsDest, { recursive: true });
+}

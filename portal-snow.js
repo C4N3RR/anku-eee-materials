@@ -850,7 +850,7 @@
     if (resizeTimer !== null) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       resizeTimer = null;
-      if (canvas) resizeCanvas();
+      if (canvas && !modalOpen) resizeCanvas();
     }, 80);
   }
 
@@ -868,7 +868,10 @@
     modalOpen = !!(modalEl && modalEl.hasAttribute && modalEl.hasAttribute('open'));
     isFullscreen = !!(document && document.fullscreenElement);
     if (shouldPause()) stopEngine(true, 'pause');
-    else startEngine('resume');
+    else {
+      if (canvas) resizeCanvas();
+      startEngine('resume');
+    }
   }
 
   function onClassMutation() {

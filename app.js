@@ -6070,6 +6070,9 @@ const CONFIG = {
 
     async function clearPdfCache() {
       try {
+        for (const blobUrl of sessionBlobCache.values()) {
+          try { URL.revokeObjectURL(blobUrl); } catch (_) {}
+        }
         sessionBlobCache.clear();
         const db = await openPdfCacheDB();
         if (!db) return;
@@ -6082,7 +6085,47 @@ const CONFIG = {
     let currentViewingNode = null;
     let currentViewerMode = 0;
     let activeStreamAbort = null;
+    const MAX_SESSION_BLOBS = 2;
+    const MOBILE_PDF_RANGE_THRESHOLD = 12 * 1024 * 1024;
+    const MOBILE_PDF_CACHE_MAX_BYTES = 20 * 1024 * 1024;
     const sessionBlobCache = new Map();
+
+    function setSessionBlob(id, blobUrl) {
+      if (sessionBlobCache.has(id)) {
+        const old = sessionBlobCache.get(id);
+        if (old !== blobUrl) {
+          try { URL.revokeObjectURL(old); } catch (_) {}
+        }
+        sessionBlobCache.delete(id);
+      }
+      sessionBlobCache.set(id, blobUrl);
+      while (sessionBlobCache.size > MAX_SESSION_BLOBS) {
+        const oldestKey = sessionBlobCache.keys().next().value;
+        const oldestUrl = sessionBlobCache.get(oldestKey);
+        sessionBlobCache.delete(oldestKey);
+        try { URL.revokeObjectURL(oldestUrl); } catch (_) {}
+      }
+    }
+
+    function shouldUseCanvasPdfViewer() {
+      return Boolean(window.PortalPdfViewer && typeof window.PortalPdfViewer.open === 'function' && window.PortalPdfViewer.isMobileLike());
+    }
+
+    function hideCanvasPdfViewer() {
+      if (window.PortalPdfViewer && typeof window.PortalPdfViewer.close === 'function') {
+        window.PortalPdfViewer.close();
+      }
+      const frame = $('viewerFrame');
+      if (frame) frame.classList.remove('hidden');
+    }
+
+    function showCanvasPdfSurface() {
+      const frame = $('viewerFrame');
+      if (frame) {
+        frame.classList.add('hidden');
+        if (frame.src !== 'about:blank') setViewerFrameSrc('about:blank', true);
+      }
+    }
 
     async function validPdfBlob(blob) {
       return blob?.type === 'application/pdf' && (await blob.slice(0,5).text()) === '%PDF-';
@@ -6090,12 +6133,17 @@ const CONFIG = {
     async function loadDirectStream(node) {
       if (!node) return;
       const id = realId(node);
-      // Only render verified PDFs as same-origin blobs; other formats stay in Google's isolated viewer.
-      if (node.mimeType !== 'application/pdf') {
-        currentViewerMode=1;$('viewerServerBadge').textContent='Drive';
-        setViewerFrameSrc(getPreviewUrl(node));return;
+      const mime = realMime(node);
+      const isPdfFile = mime === 'application/pdf' || node.name.toLowerCase().endsWith('.pdf');
+      // Only render verified PDFs as same-origin blobs/canvas; other formats stay in Google's isolated viewer.
+      if (!isPdfFile) {
+        hideCanvasPdfViewer();
+        currentViewerMode = 1;
+        $('viewerServerBadge').textContent = 'Drive';
+        setViewerFrameSrc(getPreviewUrl(node));
+        return;
       }
-      const frame = $('viewerFrame');
+      const useCanvasPdf = shouldUseCanvasPdfViewer();
       const loader = $('viewerLoader');
       const streamBox = $('viewerStreamProgress');
       const bar = $('viewerProgressBar');
@@ -6111,26 +6159,53 @@ const CONFIG = {
 
       loader.classList.add('hidden');
 
-      // 1. Instant RAM cache check
-      if (sessionBlobCache.has(id)) {
-        streamBox.classList.add('hidden');
-        setViewerFrameSrc(sessionBlobCache.get(id));
-        serverBadge.textContent = trEn('Önbellek', 'Cached');
-        return;
+      if (useCanvasPdf) {
+        showCanvasPdfSurface();
+      } else {
+        hideCanvasPdfViewer();
+        // 1. Instant RAM cache check (desktop blob iframe path)
+        if (sessionBlobCache.has(id)) {
+          streamBox.classList.add('hidden');
+          setViewerFrameSrc(sessionBlobCache.get(id));
+          serverBadge.textContent = trEn('Önbellek', 'Cached');
+          return;
+        }
       }
 
       // 2. Persistent IndexedDB cache check
       const cachedBlob = await getCachedPdfBlob(id);
       if (cachedBlob && await validPdfBlob(cachedBlob)) {
+        if (useCanvasPdf) {
+          try {
+            streamBox.classList.add('hidden');
+            loader.classList.remove('hidden');
+            const bytes = new Uint8Array(await cachedBlob.arrayBuffer());
+            await window.PortalPdfViewer.open({
+              container: $('viewerStage'),
+              data: bytes,
+            });
+            loader.classList.add('hidden');
+            serverBadge.textContent = trEn('Önbellek', 'Cached');
+            return;
+          } catch (cacheRenderErr) {
+            console.warn('Önbellekteki PDF canvas modunda açılamadı, Drive önizlemeye geçiliyor:', cacheRenderErr);
+            hideCanvasPdfViewer();
+            loader.classList.remove('hidden');
+            currentViewerMode = 1;
+            setViewerFrameSrc(`https://drive.google.com/file/d/${id}/preview`);
+            serverBadge.textContent = 'Drive';
+            return;
+          }
+        }
         const blobUrl = URL.createObjectURL(cachedBlob);
-        sessionBlobCache.set(id, blobUrl);
+        setSessionBlob(id, blobUrl);
         streamBox.classList.add('hidden');
         setViewerFrameSrc(blobUrl);
         serverBadge.textContent = trEn('Önbellek', 'Cached');
         return;
       }
 
-      // 3. Initiate active stream
+      // 3. Initiate active stream (or HTTP Range streaming on mobile for large PDFs)
       streamBox.classList.remove('hidden');
       $('viewerStreamTitle').textContent = node.name;
       if (statusEl) statusEl.textContent = trEn('Sunucuya bağlanılıyor...', 'Connecting to server...');
@@ -6144,6 +6219,62 @@ const CONFIG = {
 
       const controller = new AbortController();
       activeStreamAbort = controller;
+      const streamUrl = DRIVE_PROXY + '?mode=media&file=' + encodeURIComponent(id);
+
+      // Large PDFs on mobile use HTTP Range requests so only viewed pages are fetched into RAM.
+      if (useCanvasPdf && totalBytes > MOBILE_PDF_RANGE_THRESHOLD) {
+        const rangeTimeoutId = setTimeout(() => {
+          if (activeStreamAbort === controller) {
+            console.warn('PDF parça aktarımı zaman aşımına uğradı, Drive önizlemeye geçiliyor');
+            controller.abort('timeout');
+            window.PortalPdfViewer?.close?.();
+          }
+        }, 25000);
+        try {
+          if (statusEl) statusEl.textContent = trEn('Sayfalar hazırlanıyor...', 'Preparing pages...');
+          await window.PortalPdfViewer.open({
+            container: $('viewerStage'),
+            url: streamUrl,
+            httpHeaders: DRIVE_HEADERS,
+            fileSize: totalBytes,
+            onProgress: (prog) => {
+              if (!prog || !prog.loaded) return;
+              const expected = prog.total || totalBytes;
+              const loadedMb = (prog.loaded / (1024 * 1024)).toFixed(1);
+              if (expected > 0) {
+                const percent = Math.min(99, Math.round((prog.loaded / expected) * 100));
+                bar.style.width = Math.max(8, percent) + '%';
+                percentEl.textContent = percent + '%';
+                mbEl.textContent = `${loadedMb} / ${(expected / (1024 * 1024)).toFixed(1)} MB`;
+              } else {
+                bar.style.width = '50%';
+                mbEl.textContent = `${loadedMb} MB`;
+              }
+            },
+          });
+          clearTimeout(rangeTimeoutId);
+          if (controller.signal.aborted) return;
+          activeStreamAbort = null;
+          streamBox.classList.add('hidden');
+          loader.classList.add('hidden');
+          serverBadge.textContent = trEn('Doğrudan', 'Direct');
+          return;
+        } catch (err) {
+          clearTimeout(rangeTimeoutId);
+          if (controller.signal.aborted && controller.signal.reason !== 'timeout') {
+            return;
+          }
+          console.warn('Parçalı PDF aktarımı sağlanamadı, Drive moduna geçiliyor:', err);
+          activeStreamAbort = null;
+          hideCanvasPdfViewer();
+          streamBox.classList.add('hidden');
+          loader.classList.remove('hidden');
+          currentViewerMode = 1;
+          setViewerFrameSrc(`https://drive.google.com/file/d/${id}/preview`);
+          serverBadge.textContent = 'Drive';
+          return;
+        }
+      }
 
       const timeoutId = setTimeout(() => {
         if (activeStreamAbort === controller) {
@@ -6153,7 +6284,6 @@ const CONFIG = {
       }, 25000);
 
       try {
-        const streamUrl = DRIVE_PROXY + '?mode=media&file=' + encodeURIComponent(id);
         const response = await fetch(streamUrl, {
           headers: DRIVE_HEADERS,
           signal: controller.signal
@@ -6217,11 +6347,33 @@ const CONFIG = {
         if (statusEl) statusEl.textContent = trEn('Açılıyor...', 'Opening...');
 
         const blob = new Blob(chunks, { type: 'application/pdf' });
+        chunks.length = 0;
         if (!await validPdfBlob(blob)) throw new Error('Geçersiz PDF dosyası');
-        const blobUrl = URL.createObjectURL(blob);
 
-        sessionBlobCache.set(id, blobUrl);
-        saveCachedPdfBlob(id, blob, node.name);
+        if (!useCanvasPdf || blob.size <= MOBILE_PDF_CACHE_MAX_BYTES) {
+          saveCachedPdfBlob(id, blob, node.name);
+        }
+
+        if (useCanvasPdf) {
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          if (controller.signal.aborted) return;
+          await window.PortalPdfViewer.open({
+            container: $('viewerStage'),
+            data: bytes,
+          });
+          if (controller.signal.aborted) {
+            window.PortalPdfViewer?.close?.();
+            return;
+          }
+          activeStreamAbort = null;
+          streamBox.classList.add('hidden');
+          loader.classList.add('hidden');
+          serverBadge.textContent = trEn('Doğrudan', 'Direct');
+          return;
+        }
+
+        const blobUrl = URL.createObjectURL(blob);
+        setSessionBlob(id, blobUrl);
 
         activeStreamAbort = null;
         streamBox.classList.add('hidden');
@@ -6235,6 +6387,7 @@ const CONFIG = {
         }
         console.warn('Doğrudan aktarım sağlanamadı, Drive moduna geçiliyor:', err);
         activeStreamAbort = null;
+        hideCanvasPdfViewer();
         streamBox.classList.add('hidden');
         loader.classList.remove('hidden');
         currentViewerMode = 1;
@@ -6270,12 +6423,24 @@ const CONFIG = {
 
       const kind = getFileKind(fileNode);
 
+      if (!modal.open && !(history.state && history.state.viewer)) {
+        history.pushState({ viewer: true }, '', location.href);
+      }
+      document.documentElement.classList.add('viewer-modal-open');
+      if (!modal.open) {
+        modal.showModal();
+      }
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+
       streamBox.classList.add('hidden');
       loader.classList.remove('hidden');
       frame.onload = () => loader.classList.add('hidden');
 
       const yt = extractYouTubeId(fileNode.name) || extractYouTubeId(fileNode.description);
       if (yt) {
+        hideCanvasPdfViewer();
         extBtn.href = `https://www.youtube.com/watch?v=${yt}`;
         downloadBtn.classList.add('hidden');
         $('viewerSwitchServerBtn').classList.add('hidden');
@@ -6285,33 +6450,28 @@ const CONFIG = {
         downloadBtn.classList.remove('hidden');
         $('viewerSwitchServerBtn').classList.remove('hidden');
 
-        const isPdf = kind === 'pdf' || (fileNode.mimeType && fileNode.mimeType.includes('pdf')) || fileNode.name.toLowerCase().endsWith('.pdf');
+        const mime = realMime(fileNode);
+        const isPdf = kind === 'pdf' || (mime && mime.includes('pdf')) || fileNode.name.toLowerCase().endsWith('.pdf');
         const isLarge = fileNode.size && Number(fileNode.size) > 20 * 1024 * 1024;
+        const preferMobilePdf = isPdf && shouldUseCanvasPdfViewer();
 
-        if (isPdf && isLarge) {
+        if (isPdf && (isLarge || preferMobilePdf)) {
           currentViewerMode = 0;
           loadDirectStream(fileNode);
         } else {
+          hideCanvasPdfViewer();
           currentViewerMode = 1;
           serverBadge.textContent = 'Drive';
           setViewerFrameSrc(getPreviewUrl(fileNode));
         }
       }
 
-      if (!modal.open && !(history.state && history.state.viewer)) {
-        history.pushState({ viewer: true }, '', location.href);
-      }
-      modal.showModal();
-      if (document.activeElement && document.activeElement.blur) {
-        document.activeElement.blur();
-      }
       lucide.createIcons();
     };
 
     $('viewerSwitchServerBtn').onclick = () => {
       if (!currentViewingNode) return;
       currentViewerMode = (currentViewerMode + 1) % 3;
-      const frame = $('viewerFrame');
       const loader = $('viewerLoader');
       const id = realId(currentViewingNode);
       const serverBadge = $('viewerServerBadge');
@@ -6320,12 +6480,14 @@ const CONFIG = {
         loadDirectStream(currentViewingNode);
       } else if (currentViewerMode === 1) {
         if (activeStreamAbort) { activeStreamAbort.abort(); activeStreamAbort = null; }
+        hideCanvasPdfViewer();
         $('viewerStreamProgress').classList.add('hidden');
         loader.classList.remove('hidden');
         setViewerFrameSrc(`https://drive.google.com/file/d/${id}/preview`);
         serverBadge.textContent = 'Drive';
       } else {
         if (activeStreamAbort) { activeStreamAbort.abort(); activeStreamAbort = null; }
+        hideCanvasPdfViewer();
         $('viewerStreamProgress').classList.add('hidden');
         loader.classList.remove('hidden');
         setViewerFrameSrc(`https://docs.google.com/viewer?srcid=${id}&pid=explorer&efh=false&a=v&chrome=false&embedded=true`);
@@ -6338,6 +6500,7 @@ const CONFIG = {
         activeStreamAbort.abort();
         activeStreamAbort = null;
       }
+      hideCanvasPdfViewer();
       $('viewerStreamProgress').classList.add('hidden');
       if (currentViewingNode) {
         const id = realId(currentViewingNode);
@@ -6349,9 +6512,11 @@ const CONFIG = {
     };
 
     // A fresh frame avoids cross-origin navigation restrictions and stale viewer history.
-    function setViewerFrameSrc(url) {
+    function setViewerFrameSrc(url, keepHidden = false) {
       const previous = $('viewerFrame');
       const frame = previous.cloneNode(false);
+      if (keepHidden) frame.classList.add('hidden');
+      else frame.classList.remove('hidden');
       frame.onload = () => $('viewerLoader').classList.add('hidden');
       frame.src = PortalSecurity.frameUrl(url);
       previous.replaceWith(frame);
@@ -6360,6 +6525,7 @@ const CONFIG = {
     let skipNextViewerPop = false;
 
     function cleanupViewerState() {
+      document.documentElement.classList.remove('viewer-modal-open');
       if (!skipNextViewerPop && history.state && history.state.viewer) {
         skipNextViewerPop = true;
         history.back();
@@ -6368,6 +6534,7 @@ const CONFIG = {
         activeStreamAbort.abort();
         activeStreamAbort = null;
       }
+      hideCanvasPdfViewer();
       hideFullscreenToast();
       if (isViewerFullscreen()) {
         exitViewerFullscreen();
@@ -7191,8 +7358,10 @@ const CONFIG = {
       const previewStates = [
         ['Önbellek', 'Cached'], ['Doğrudan', 'Direct'], ['Aktarılıyor...', 'Streaming...'],
         ['Sunucuya bağlanıyor...', 'Connecting to server...'], ['Sunucuya bağlanılıyor...', 'Connecting to server...'],
-        ['Tarayıcıya aktarılıyor...', 'Streaming to browser...'], ['Açılıyor...', 'Opening...']
+        ['Tarayıcıya aktarılıyor...', 'Streaming to browser...'], ['Sayfalar hazırlanıyor...', 'Preparing pages...'],
+        ['Açılıyor...', 'Opening...']
       ];
+      window.PortalPdfViewer?.applyLanguage?.();
       ['viewerServerBadge', 'viewerStreamStatus'].forEach(id => {
         const el = $(id);
         const state = previewStates.find(pair => pair.includes(el?.textContent.trim()));
