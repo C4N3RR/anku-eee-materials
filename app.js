@@ -3842,8 +3842,18 @@ const CONFIG = {
 
     function handleCalendarDayClick() {}
 
+    let calendarDayPopoverEl = null;
+    let calendarDayPopoverOpen = false;
+
+    function getCalendarDayPopover() {
+      if (!calendarDayPopoverEl || !calendarDayPopoverEl.isConnected) {
+        calendarDayPopoverEl = document.getElementById('calendarDayPopover');
+      }
+      return calendarDayPopoverEl;
+    }
+
     function showCalendarDayPopover(targetEl, dateStr, isPinned, highlightedEventId = null) {
-      const popover = document.getElementById('calendarDayPopover');
+      const popover = getCalendarDayPopover();
       if (!popover) return;
 
       // Always resolve to an active, connected DOM cell
@@ -3899,6 +3909,7 @@ const CONFIG = {
 
       popover.style.visibility = '';
       popover.classList.add('is-open');
+      calendarDayPopoverOpen = true;
       lucide.createIcons({ root: popover });
 
       // Calculate dynamic positioning relative to the cell
@@ -3940,7 +3951,8 @@ const CONFIG = {
         calendarActiveEventId = null;
         calendarScrollAnchorY = null;
       }
-      const popover = document.getElementById('calendarDayPopover');
+      calendarDayPopoverOpen = false;
+      const popover = getCalendarDayPopover();
       if (popover) {
         popover.classList.remove('is-open');
         popover.style.visibility = '';
@@ -3948,8 +3960,16 @@ const CONFIG = {
     }
 
     function handleCalendarScroll() {
-      const popover = document.getElementById('calendarDayPopover');
+      if (!calendarDayPopoverOpen && !calendarActiveDateStr) {
+        const popover = calendarDayPopoverEl;
+        if (!popover || !popover.isConnected || !popover.classList.contains('is-open')) {
+          calendarScrollAnchorY = null;
+          return;
+        }
+      }
+      const popover = getCalendarDayPopover();
       if (!popover || !popover.classList.contains('is-open')) {
+        calendarDayPopoverOpen = false;
         calendarScrollAnchorY = null;
         return;
       }
@@ -3961,87 +3981,176 @@ const CONFIG = {
     // Auto-hiding vertical scroll indicator (visible only during vertical scroll, quick 100% -> 0% fade out)
     let windowScrollThumb = null;
     let windowScrollHideTimer = null;
+    let windowScrollRafId = 0;
+    let windowScrollVisible = false;
+    let windowThumbHeight = -1;
+    let windowScrollMetrics = null;
+    let scrollResizeEpoch = 0;
     let lastWindowScrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const elementScrollStateMap = new WeakMap();
+
+    const invalidateScrollMetrics = () => {
+      windowScrollMetrics = null;
+      scrollResizeEpoch += 1;
+    };
+    window.addEventListener('resize', invalidateScrollMetrics, { passive: true });
+    if (typeof window.ResizeObserver === 'function' && document.documentElement) {
+      new window.ResizeObserver(invalidateScrollMetrics).observe(document.documentElement);
+    }
+
+    function flushWindowScroll() {
+      windowScrollRafId = 0;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      if (scrollTop === lastWindowScrollTop) return;
+      lastWindowScrollTop = scrollTop;
+
+      if (!windowScrollVisible || !windowScrollMetrics) {
+        const scrollHeight = Math.max(docEl.scrollHeight, document.body ? document.body.scrollHeight : 0);
+        const clientHeight = window.innerHeight || docEl.clientHeight;
+        if (scrollHeight <= clientHeight + 2) {
+          windowScrollMetrics = null;
+          return;
+        }
+        const trackHeight = Math.max(32, clientHeight - 8);
+        const thumbHeight = Math.max(32, Math.round((clientHeight / scrollHeight) * trackHeight));
+        const maxScroll = Math.max(1, scrollHeight - clientHeight);
+        windowScrollMetrics = { scrollHeight, clientHeight, trackHeight, thumbHeight, maxScroll };
+      }
+
+      const { trackHeight, thumbHeight, maxScroll } = windowScrollMetrics;
+
+      if ((!windowScrollThumb || !windowScrollThumb.isConnected) && document.body) {
+        windowScrollThumb = document.createElement('div');
+        windowScrollThumb.setAttribute('aria-hidden', 'true');
+        windowScrollThumb.className = 'portal-scroll-thumb portal-scroll-thumb-window';
+        windowThumbHeight = -1;
+        windowScrollVisible = false;
+        document.body.appendChild(windowScrollThumb);
+      }
+      if (!windowScrollThumb) return;
+
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      const thumbTop = 4 + ratio * (trackHeight - thumbHeight);
+
+      if (thumbHeight !== windowThumbHeight) {
+        windowScrollThumb.style.height = `${thumbHeight}px`;
+        windowThumbHeight = thumbHeight;
+      }
+      windowScrollThumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
+      if (!windowScrollVisible) {
+        windowScrollThumb.classList.add('is-scrolling');
+        windowScrollVisible = true;
+      }
+
+      clearTimeout(windowScrollHideTimer);
+      windowScrollHideTimer = setTimeout(() => {
+        windowScrollThumb?.classList.remove('is-scrolling');
+        windowScrollVisible = false;
+        windowScrollMetrics = null;
+      }, 200);
+    }
+
+    function flushElementScroll(target, state) {
+      state.rafId = 0;
+      if (!target.isConnected) {
+        clearTimeout(state.timer);
+        state.timer = null;
+        state.visible = false;
+        state.metrics = null;
+        return;
+      }
+
+      const scrollTop = target.scrollTop;
+      if (scrollTop === state.lastScrollTop) return;
+      state.lastScrollTop = scrollTop;
+
+      if (!state.visible || !state.metrics || state.resizeEpoch !== scrollResizeEpoch) {
+        const scrollHeight = target.scrollHeight;
+        const clientHeight = target.clientHeight;
+        if (scrollHeight <= clientHeight + 2) {
+          state.metrics = null;
+          return;
+        }
+        const trackTop = target.offsetTop + 4;
+        const trackHeight = Math.max(24, clientHeight - 8);
+        const thumbHeight = Math.max(24, Math.round((clientHeight / scrollHeight) * trackHeight));
+        const maxScroll = Math.max(1, scrollHeight - clientHeight);
+        state.metrics = { scrollHeight, clientHeight, trackTop, trackHeight, thumbHeight, maxScroll };
+        state.resizeEpoch = scrollResizeEpoch;
+      }
+
+      const { trackTop, trackHeight, thumbHeight, maxScroll } = state.metrics;
+      const host = target.parentElement;
+      if (!host) return;
+      if (!state.thumb || !state.thumb.isConnected) {
+        state.thumb = document.createElement('div');
+        state.thumb.setAttribute('aria-hidden', 'true');
+        state.thumb.className = 'portal-scroll-thumb';
+        state.lastThumbHeight = -1;
+        state.visible = false;
+        host.appendChild(state.thumb);
+      }
+
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      const thumbTop = trackTop + ratio * (trackHeight - thumbHeight);
+
+      if (thumbHeight !== state.lastThumbHeight) {
+        state.thumb.style.height = `${thumbHeight}px`;
+        state.lastThumbHeight = thumbHeight;
+      }
+      state.thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
+      if (!state.visible) {
+        state.thumb.classList.add('is-scrolling');
+        state.visible = true;
+      }
+
+      clearTimeout(state.timer);
+      state.timer = setTimeout(() => {
+        state.thumb?.classList.remove('is-scrolling');
+        state.visible = false;
+        state.metrics = null;
+      }, 200);
+    }
 
     function handleTransientVerticalScroll(e) {
       const target = e.target;
       const isDocScroll = (target === document || target === document.documentElement || target === document.body || target === window);
 
       if (isDocScroll) {
-        const docEl = document.documentElement;
-        const scrollTop = window.scrollY || docEl.scrollTop || 0;
-        if (scrollTop === lastWindowScrollTop) return;
-        lastWindowScrollTop = scrollTop;
-
-        const scrollHeight = Math.max(docEl.scrollHeight, document.body ? document.body.scrollHeight : 0);
-        const clientHeight = window.innerHeight || docEl.clientHeight;
-        if (scrollHeight <= clientHeight + 2) return;
-
-        if (!windowScrollThumb && document.body) {
-          windowScrollThumb = document.createElement('div');
-          windowScrollThumb.setAttribute('aria-hidden', 'true');
-          windowScrollThumb.className = 'portal-scroll-thumb portal-scroll-thumb-window';
-          document.body.appendChild(windowScrollThumb);
+        if (!windowScrollRafId) {
+          if (typeof window.requestAnimationFrame === 'function') {
+            windowScrollRafId = window.requestAnimationFrame(flushWindowScroll);
+          } else {
+            flushWindowScroll();
+          }
         }
-        if (!windowScrollThumb) return;
-
-        const trackHeight = Math.max(32, clientHeight - 8);
-        const thumbHeight = Math.max(32, Math.round((clientHeight / scrollHeight) * trackHeight));
-        const maxScroll = Math.max(1, scrollHeight - clientHeight);
-        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
-        const thumbTop = 4 + ratio * (trackHeight - thumbHeight);
-
-        windowScrollThumb.style.height = `${thumbHeight}px`;
-        windowScrollThumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
-        windowScrollThumb.classList.add('is-scrolling');
-
-        clearTimeout(windowScrollHideTimer);
-        windowScrollHideTimer = setTimeout(() => {
-          windowScrollThumb?.classList.remove('is-scrolling');
-        }, 200);
         return;
       }
 
       if (target instanceof HTMLElement && target.matches('[data-slot="sidebar-content"], .agenda-scroll-container')) {
         let state = elementScrollStateMap.get(target);
         if (!state) {
-          state = { thumb: null, timer: null, lastScrollTop: target.scrollTop };
+          state = {
+            thumb: null,
+            timer: null,
+            rafId: 0,
+            lastScrollTop: 0,
+            lastThumbHeight: -1,
+            visible: false,
+            metrics: null,
+            resizeEpoch: -1,
+          };
           elementScrollStateMap.set(target, state);
         }
 
-        const scrollTop = target.scrollTop;
-        if (scrollTop === state.lastScrollTop) return;
-        state.lastScrollTop = scrollTop;
-
-        const scrollHeight = target.scrollHeight;
-        const clientHeight = target.clientHeight;
-        if (scrollHeight <= clientHeight + 2) return;
-
-        const host = target.parentElement;
-        if (!host) return;
-        if (!state.thumb || !state.thumb.isConnected) {
-          state.thumb = document.createElement('div');
-          state.thumb.setAttribute('aria-hidden', 'true');
-          state.thumb.className = 'portal-scroll-thumb';
-          host.appendChild(state.thumb);
+        if (!state.rafId) {
+          if (typeof window.requestAnimationFrame === 'function') {
+            state.rafId = window.requestAnimationFrame(() => flushElementScroll(target, state));
+          } else {
+            flushElementScroll(target, state);
+          }
         }
-
-        const trackTop = target.offsetTop + 4;
-        const trackHeight = Math.max(24, clientHeight - 8);
-        const thumbHeight = Math.max(24, Math.round((clientHeight / scrollHeight) * trackHeight));
-        const maxScroll = Math.max(1, scrollHeight - clientHeight);
-        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
-        const thumbTop = trackTop + ratio * (trackHeight - thumbHeight);
-
-        state.thumb.style.height = `${thumbHeight}px`;
-        state.thumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
-        state.thumb.classList.add('is-scrolling');
-
-        clearTimeout(state.timer);
-        state.timer = setTimeout(() => {
-          state.thumb?.classList.remove('is-scrolling');
-        }, 200);
       }
     }
 

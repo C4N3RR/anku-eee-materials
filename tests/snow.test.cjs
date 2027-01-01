@@ -60,6 +60,24 @@ function contextAt(now, options = {}) {
     },
   };
   Object.defineProperty(window, 'localStorage', { configurable: true, value: fakeStorage });
+  if (options.userAgent) Object.defineProperty(window.navigator, 'userAgent', { configurable: true, value: options.userAgent });
+  const workerInstances = [];
+  if (options.worker) {
+    class FakeOffscreenCanvas {
+      constructor(width, height) { this.width = width; this.height = height; }
+      getContext() { return makeCtx({ id: 'offscreen' }); }
+    }
+    class FakeWorker {
+      constructor(url) { this.url = url; this.messages = []; this.terminated = false; workerInstances.push(this); }
+      postMessage(message) { this.messages.push(message); }
+      terminate() { this.terminated = true; }
+    }
+    window.OffscreenCanvas = FakeOffscreenCanvas;
+    window.Worker = FakeWorker;
+    window.HTMLCanvasElement.prototype.transferControlToOffscreen = function transferControlToOffscreen() {
+      return new FakeOffscreenCanvas(this.width, this.height);
+    };
+  }
 
   const media = {
     '(prefers-reduced-motion: reduce)': {
@@ -171,6 +189,7 @@ function contextAt(now, options = {}) {
     media,
     storage,
     drawOps,
+    workerInstances,
     setTime(value) { clock = value; },
     runTimer,
     step,
@@ -626,4 +645,210 @@ test('end-to-end index.html + portal-snow.js + portal-admin.js Settings integrat
   $('portalTheme').click();
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(w.document.activeElement.id, 'portalTheme');
+});
+
+
+test('frame uses cached media and modal state without matchMedia or viewerModal lookups', (t) => {
+  const app = contextAt(START);
+  t.after(() => app.close());
+  let mediaCalls = 0;
+  const originalMatchMedia = app.window.matchMedia;
+  app.window.matchMedia = (...args) => { mediaCalls += 1; return originalMatchMedia(...args); };
+  const originalGetElementById = app.window.document.getElementById.bind(app.window.document);
+  let modalLookups = 0;
+  app.window.document.getElementById = (id) => {
+    if (id === 'viewerModal') modalLookups += 1;
+    return originalGetElementById(id);
+  };
+  app.step(START);
+  assert.equal(mediaCalls, 0);
+  assert.equal(modalLookups, 0);
+});
+
+test('resize is idempotent, ignores mobile address-bar shrink, and redraws on a genuine resize', (t) => {
+  const app = contextAt(START, { width: 390, height: 844, coarse: true });
+  t.after(() => app.close());
+  const canvas = app.window.document.getElementById('portalSnowCanvas');
+  const initialWidth = canvas.width;
+  const initialHeight = canvas.height;
+  const initialClears = app.drawOps.clearRect.length;
+  app.window.dispatchEvent(new app.window.Event('resize'));
+  app.runTimer((entry) => entry.delay === 80);
+  assert.equal(canvas.width, initialWidth);
+  assert.equal(canvas.height, initialHeight);
+  assert.equal(app.drawOps.clearRect.length, initialClears);
+
+  app.window.innerHeight = 700;
+  app.window.dispatchEvent(new app.window.Event('resize'));
+  app.runTimer((entry) => entry.delay === 80);
+  assert.equal(canvas.width, initialWidth);
+  assert.equal(canvas.height, initialHeight);
+  assert.equal(app.drawOps.clearRect.length, initialClears);
+
+  app.window.innerWidth = 420;
+  app.window.innerHeight = 700;
+  app.window.dispatchEvent(new app.window.Event('resize'));
+  app.runTimer((entry) => entry.delay === 80);
+  assert.equal(canvas.width, 420);
+  assert.equal(canvas.height, 700);
+  assert.ok(app.drawOps.clearRect.length > initialClears);
+  assert.ok(app.drawOps.drawImage.length > 0);
+});
+
+test('worker mode sends lifecycle messages, bypasses Safari, and falls back after worker error', async (t) => {
+  const app = contextAt(START, { worker: true });
+  t.after(() => app.close());
+  assert.equal(app.workerInstances.length, 1);
+  const worker = app.workerInstances[0];
+  assert.equal(worker.messages[0].type, 'init');
+  assert.equal(worker.messages.some((message) => message.type === 'resume'), false);
+  assert.equal(app.window.PortalSnow.isRunning(), true);
+
+  worker.messages.length = 0;
+  // Idempotent resize in worker mode must not send a resize message
+  app.window.dispatchEvent(new app.window.Event('resize'));
+  app.runTimer((entry) => entry.delay === 80);
+  assert.equal(worker.messages.some((message) => message.type === 'resize'), false);
+
+  app.window.document.documentElement.classList.add('dark');
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(worker.messages.some((message) => message.type === 'theme'));
+  app.window.innerWidth = 1200;
+  app.window.dispatchEvent(new app.window.Event('resize'));
+  app.runTimer((entry) => entry.delay === 80);
+  assert.ok(worker.messages.some((message) => message.type === 'resize'));
+  const pointerEvent = new app.window.Event('pointermove');
+  Object.defineProperty(pointerEvent, 'clientX', { value: 1200 });
+  app.window.dispatchEvent(pointerEvent);
+  assert.ok(worker.messages.some((message) => message.type === 'wind'));
+
+  const modal = app.window.document.getElementById('viewerModal');
+  modal.setAttribute('open', '');
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(worker.messages.some((message) => message.type === 'pause'));
+  modal.removeAttribute('open');
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(worker.messages.some((message) => message.type === 'resume'));
+
+  const oldCanvas = app.window.document.getElementById('portalSnowCanvas');
+  worker.onerror(new Error('worker failed'));
+  const replacement = app.window.document.getElementById('portalSnowCanvas');
+  assert.notEqual(replacement, oldCanvas);
+  assert.equal(replacement.classList.contains('is-visible'), true);
+  assert.equal(worker.terminated, true);
+  assert.equal(app.window.PortalSnow.isRunning(), true);
+
+  // Coarse-pointer mobile worker ignores transient address-bar shrink (<= 180px)
+  const androidMobile = contextAt(START, { worker: true, width: 390, height: 844, coarse: true });
+  t.after(() => androidMobile.close());
+  const mobileWorker = androidMobile.workerInstances[0];
+  mobileWorker.messages.length = 0;
+  androidMobile.window.innerHeight = 720;
+  androidMobile.window.dispatchEvent(new androidMobile.window.Event('resize'));
+  androidMobile.runTimer((entry) => entry.delay === 80);
+  assert.equal(mobileWorker.messages.some((message) => message.type === 'resize'), false);
+
+  app.setTime(END);
+  app.window.PortalSnow.sync('window');
+  assert.equal(app.window.PortalSnow.isRunning(), false);
+
+  const disposeApp = contextAt(START, { worker: true });
+  t.after(() => disposeApp.close());
+  const disposeWorker = disposeApp.workerInstances[0];
+  disposeApp.setTime(END);
+  disposeApp.window.PortalSnow.sync('window');
+  assert.ok(disposeWorker.messages.some((message) => message.type === 'dispose'));
+  assert.equal(disposeWorker.terminated, true);
+
+  const safari = contextAt(START, { worker: true, userAgent: 'Mozilla/5.0 Safari/605.1.15' });
+  t.after(() => safari.close());
+  assert.equal(safari.workerInstances.length, 0);
+  const ios = contextAt(START, { worker: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1' });
+  t.after(() => ios.close());
+  assert.equal(ios.workerInstances.length, 0);
+});
+
+test('portal-snow-worker.js runs init, frames, theme, resize, pause, resume, and dispose cleanly', () => {
+  const workerSource = fs.readFileSync(path.join(rootDir, 'portal-snow-worker.js'), 'utf8');
+  const posted = [];
+  const rafs = new Map();
+  let nextRaf = 1;
+  let drawCalls = 0;
+  let clearCalls = 0;
+
+  function makeFakeCtx() {
+    return {
+      setTransform() {},
+      clearRect() { clearCalls += 1; },
+      createRadialGradient() { return { addColorStop() {} }; },
+      fillRect() {},
+      beginPath() {},
+      arc() {},
+      fill() {},
+      stroke() {},
+      moveTo() {},
+      lineTo() {},
+      closePath() {},
+      save() {},
+      restore() {},
+      translate() {},
+      rotate() {},
+      drawImage() { drawCalls += 1; },
+    };
+  }
+
+  class FakeOffscreenCanvas {
+    constructor(w, h) { this.width = w; this.height = h; }
+    getContext() { return makeFakeCtx(); }
+  }
+
+  const selfObj = {
+    postMessage(msg) { posted.push(msg); },
+    requestAnimationFrame(fn) { const id = nextRaf++; rafs.set(id, fn); return id; },
+    cancelAnimationFrame(id) { rafs.delete(id); },
+    onmessage: null,
+  };
+
+  const ctx = vm.createContext({
+    self: selfObj,
+    OffscreenCanvas: FakeOffscreenCanvas,
+    Math,
+    Date,
+    Number,
+    setTimeout,
+    clearTimeout,
+  });
+  vm.runInContext(workerSource, ctx);
+
+  const mainCanvas = new FakeOffscreenCanvas(1280, 720);
+  selfObj.onmessage({ data: { type: 'init', canvas: mainCanvas, width: 1280, height: 720, dpr: 2, theme: 'dark', mobile: false, reducedMotion: false } });
+  assert.equal(posted[0].type, 'ready');
+  assert.equal(mainCanvas.width, 2560);
+  assert.equal(mainCanvas.height, 1440);
+  assert.ok(drawCalls >= 58);
+
+  const [rafId, rafFn] = rafs.entries().next().value;
+  rafs.delete(rafId);
+  rafFn(1000);
+  const [rafId2, rafFn2] = rafs.entries().next().value;
+  rafs.delete(rafId2);
+  rafFn2(1016);
+  assert.equal(rafs.size, 1);
+
+  selfObj.onmessage({ data: { type: 'theme', theme: 'light' } });
+  selfObj.onmessage({ data: { type: 'wind', windTarget: 8 } });
+  selfObj.onmessage({ data: { type: 'resize', width: 1440, height: 900, dpr: 2, mobile: false } });
+  assert.equal(mainCanvas.width, 2880);
+  assert.equal(mainCanvas.height, 1800);
+
+  selfObj.onmessage({ data: { type: 'pause', clearAfterMs: 0 } });
+  assert.equal(rafs.size, 0);
+  const clearsAfterPause = clearCalls;
+  assert.ok(clearsAfterPause > 0);
+
+  selfObj.onmessage({ data: { type: 'resume' } });
+  assert.equal(rafs.size, 1);
+
+  selfObj.onmessage({ data: { type: 'dispose' } });
+  assert.equal(rafs.size, 0);
 });
